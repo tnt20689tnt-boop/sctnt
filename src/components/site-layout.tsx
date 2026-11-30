@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowRight, Menu, X, ShieldCheck } from "lucide-react";
+import { ArrowRight, Menu, X, ShieldCheck, FlaskConical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/brand";
 export function SiteLayout({ children }: { children: ReactNode }) {
@@ -9,6 +9,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   if (path.startsWith("/dashboard") || path.startsWith("/admin")) return <>{children}</>;
   return (
     <>
+      <div className="demo-topline">
+        <div className="container demo-topline-inner">
+          <span><FlaskConical size={14} /> BẢN TRẢI NGHIỆM SAFECloudTNT</span>
+          <span>Chỉ sử dụng dữ liệu minh họa · Chưa nhận dữ liệu thật</span>
+        </div>
+      </div>
       <header className="site-header">
         <div className="container header-inner">
           <Brand />
@@ -52,7 +58,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </Button>
             <Button asChild className="trial-button">
               <Link to="/register">
-                Dùng thử miễn phí <ArrowRight />
+                Khám phá demo <ArrowRight />
               </Link>
             </Button>
             <Button
@@ -75,7 +81,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <Brand />
               <p>An toàn dữ liệu – Sao lưu tự động – An tâm mọi lúc.</p>
               <span className="sample-label">
-                <ShieldCheck size={13} /> Bản trải nghiệm · Không lưu dữ liệu thật
+                <ShieldCheck size={13} /> Bản demo · Không nhận dữ liệu thật
               </span>
             </div>
             <div className="footer-links">
@@ -95,7 +101,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
           <div className="footer-bottom">
             <span>© 2026 SafeCloudTNT. Bảo vệ những điều quan trọng.</span>
-            <span>Phiên bản giao diện thử nghiệm · Chưa cung cấp dịch vụ sao lưu thật</span>
+            <span>Phiên bản giới thiệu · Chưa kích hoạt sao lưu hoặc khôi phục dữ liệu thật</span>
           </div>
         </div>
       </footer>
