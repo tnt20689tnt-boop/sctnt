@@ -75,11 +75,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             >
               <MapPin size={16} /> Xuân Dương, Cao Dương, Phú Thọ
             </a>
-            <a href="tel:+84852259777">
-              <Phone size={16} /> +84 85 225 9777
+            <a href="tel:+84966415791">
+              <Phone size={16} /> +84 966 415 791
             </a>
-            <a href="mailto:hr@thanhluong.vn">
-              <Mail size={16} /> hr@thanhluong.vn
+            <a href="mailto:phi.dh@thanhluong.vn">
+              <Mail size={16} /> phi.dh@thanhluong.vn
             </a>
           </div>
           <div className="footer-links">

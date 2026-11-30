@@ -344,7 +344,7 @@ function Home() {
             <p>Hãy liên hệ qua Facebook tuyển dụng để nhận thông tin mới nhất từ đội ngũ.</p>
             <div className="career-contact">
               <Mail size={16} />
-              <a href="mailto:hr@thanhluong.vn">hr@thanhluong.vn</a>
+              <a href="mailto:phi.dh@thanhluong.vn">phi.dh@thanhluong.vn</a>
               <small>kênh tuyển dụng Facebook</small>
             </div>
           </div>
@@ -378,19 +378,19 @@ function Home() {
               </span>
               <ArrowUpRight size={17} />
             </a>
-            <a href="tel:+84852259777">
+            <a href="tel:+84966415791">
               <Phone />
               <span>
                 <small>ĐIỆN THOẠI</small>
-                <strong>+84 85 225 9777</strong>
+                <strong>+84 966 415 791</strong>
               </span>
               <ArrowUpRight size={17} />
             </a>
-            <a href="mailto:hr@thanhluong.vn">
+            <a href="mailto:phi.dh@thanhluong.vn">
               <Mail />
               <span>
                 <small>EMAIL CÔNG TY</small>
-                <strong>hr@thanhluong.vn</strong>
+                <strong>phi.dh@thanhluong.vn</strong>
               </span>
               <ArrowUpRight size={17} />
             </a>
