@@ -1451,3 +1451,13 @@ p {
     font-size: 8px;
   }
 }
+
+
+/* Accessibility and final polish */
+html { scroll-behavior: smooth; }
+#about, #capability, #departments, #activities, #careers, #contact-info { scroll-margin-top: 92px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
