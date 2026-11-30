@@ -1,4 +1,5 @@
-import { ArrowUpRight, Check, Factory, ShieldCheck, Users, Shirt, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Users, Mail, Phone, MapPin } from "lucide-react";
+import type { ReactNode } from "react";
 
 function PageHero({ number, title, lead }: { number: string; title: string; lead: string }) {
   return (
@@ -12,7 +13,7 @@ function PageHero({ number, title, lead }: { number: string; title: string; lead
   );
 }
 
-function PageSection({ children }: { children: React.ReactNode }) {
+function PageSection({ children }: { children: ReactNode }) {
   return <section className="section"><div className="container">{children}</div></section>;
 }
 
