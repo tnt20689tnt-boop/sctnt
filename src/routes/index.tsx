@@ -26,23 +26,23 @@ function Index() {
         />
         <div className="container hero-inner">
           <div className="hero-copy">
-            <div className="eyebrow">Giải pháp sao lưu & bảo vệ dữ liệu</div>
+            <div className="eyebrow">Nền tảng quản lý sao lưu · Bản demo</div>
             <h1>
               SafeCloudTNT
               <br />
-              Giữ dữ liệu an toàn.
+              Chủ động quản lý.
               <br />
-              <span>Giữ bạn an tâm.</span>
+              <span>An tâm dữ liệu.</span>
             </h1>
             <p className="hero-description">
-              An toàn dữ liệu – Sao lưu tự động – An tâm mọi lúc.
+              Khám phá giao diện quản lý sao lưu dữ liệu dành cho cá nhân và doanh nghiệp.
               <br />
-              Một nơi để quản lý, sao lưu và bảo vệ những dữ liệu quan trọng nhất của bạn.
+              Trải nghiệm bảng điều khiển, theo dõi thiết bị và lịch sử bằng dữ liệu minh họa.
             </p>
             <div className="hero-actions">
               <Button variant="hero" size="lg" asChild>
                 <Link to="/register">
-                  Dùng thử miễn phí <ArrowRight />
+                  Khám phá bản demo <ArrowRight />
                 </Link>
               </Button>
               <Button variant="heroOutline" size="lg" asChild>
@@ -53,10 +53,10 @@ function Index() {
             </div>
             <div className="hero-note">
               <span>
-                <Check /> Không cần thẻ thanh toán
+                <Check /> Không cần thanh toán
               </span>
               <span>
-                <Check /> Trải nghiệm bằng dữ liệu mẫu
+                <Check /> Không cần nhập thông tin cá nhân
               </span>
             </div>
           </div>
