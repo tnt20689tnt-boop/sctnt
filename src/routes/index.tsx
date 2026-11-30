@@ -93,10 +93,10 @@ function Home() {
               hợp tác dài hạn.
             </p>
             <div className="hero-actions">
-              <a className="button button-gold" href="#capability">
+              <a className="button button-gold" href="/nang-luc">
                 Khám phá năng lực <ArrowDownRight size={18} />
               </a>
-              <a className="button button-ghost" href="#careers">
+              <a className="button button-ghost" href="/tuyen-dung">
                 Cơ hội nghề nghiệp <ArrowUpRight size={18} />
               </a>
             </div>
@@ -130,7 +130,7 @@ function Home() {
             </div>
           </div>
         </div>
-        <a className="scroll-cue" href="#about">
+        <a className="scroll-cue" href="/gioi-thieu">
           Cuộn để khám phá <ArrowDownRight size={17} />
         </a>
       </section>
