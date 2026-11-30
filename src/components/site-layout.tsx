@@ -44,9 +44,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
             <a
               className="nav-cta"
-              href="https://www.facebook.com/Tuyendungthanhluong/"
-              target="_blank"
-              rel="noreferrer"
+              href="/tuyen-dung"
             >
               Tuyển dụng <ArrowUpRight size={15} />
             </a>
