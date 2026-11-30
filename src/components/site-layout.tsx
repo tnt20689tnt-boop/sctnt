@@ -11,7 +11,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <>
       <div className="demo-topline">
         <div className="container demo-topline-inner">
-          <span><FlaskConical size={14} /> BẢN TRẢI NGHIỆM SAFECloudTNT</span>
+          <span>
+            <FlaskConical size={14} /> BẢN TRẢI NGHIỆM SAFECloudTNT
+          </span>
           <span>Chỉ sử dụng dữ liệu minh họa · Chưa nhận dữ liệu thật</span>
         </div>
       </div>
