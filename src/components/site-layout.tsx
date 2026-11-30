@@ -29,11 +29,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <button
             className="mobile-menu"
             aria-label={open ? "Đóng menu" : "Mở menu"}
+            aria-expanded={open}
+            aria-controls="primary-navigation"
             onClick={() => setOpen(!open)}
           >
             {open ? <X /> : <Menu />}
           </button>
-          <nav className={`nav ${open ? "mobile-open" : ""}`} aria-label="Điều hướng chính">
+          <nav id="primary-navigation" className={`nav ${open ? "mobile-open" : ""}`} aria-label="Điều hướng chính">
             {navItems.map(([label, id]) => (
               <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
                 {label}
