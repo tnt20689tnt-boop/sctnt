@@ -84,14 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SafeCloudTNT — Sao lưu và bảo vệ dữ liệu" },
+      { title: "May Thanh Lương | Garment Solution" },
       {
         name: "description",
-        content: "SafeCloudTNT — An toàn dữ liệu, sao lưu tự động, an tâm mọi lúc.",
+        content:
+          "May Thanh Lương — Nhà máy sản xuất hàng may mặc xuất khẩu tại Lương Sơn, Hòa Bình.",
       },
-      { name: "author", content: "SafeCloudTNT" },
-      { property: "og:title", content: "SafeCloudTNT" },
-      { property: "og:description", content: "Nền tảng sao lưu và bảo vệ dữ liệu trực tuyến." },
+      { name: "author", content: "May Thanh Lương" },
+      { property: "og:title", content: "May Thanh Lương | Garment Solution" },
+      {
+        property: "og:description",
+        content: "Nhà máy sản xuất hàng may mặc xuất khẩu Thanh Lương tại Lương Sơn, Hòa Bình.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
