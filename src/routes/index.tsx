@@ -361,8 +361,7 @@ function Home() {
               <span>điều bạn cần.</span>
             </h2>
             <p className="contact-source">
-              Địa chỉ theo Company Profile 2026; điện thoại và email theo thông tin Facebook công
-              ty.
+              Địa chỉ, điện thoại và email theo Company Profile 2026.
             </p>
           </div>
           <div className="contact-cards">
