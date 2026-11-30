@@ -1,5 +1,8 @@
 # Công việc
 
-- [ ] Tạo cửa hàng Shopify mới — cần người dùng xác nhận kết nối.
-- [ ] Thu thập tên cửa hàng và loại sản phẩm muốn bán.
-- [ ] Xây dựng trang web bán hàng sau khi kết nối cửa hàng.
+- [x] Tạo cửa hàng Shopify theo yêu cầu ban đầu; không sử dụng cho bản SaaS chạy thử.
+- [x] Xây dựng trang chủ SafeCloudTNT: tính năng, quy trình, ba gói giá mẫu, FAQ.
+- [x] Xây dựng đăng ký, đăng nhập và khu vực khách hàng với dữ liệu demo.
+- [x] Xây dựng khu vực quản trị, tài khoản, gói dịch vụ và trạng thái hệ thống mẫu.
+- [x] Kiểm tra luồng chạy thử và hiển thị trên máy tính, điện thoại.
+- [x] Giữ toàn bộ thao tác ở giao diện; không nhận dữ liệu thật, không thanh toán, không kết nối máy chủ hay mạng.
