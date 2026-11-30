@@ -3,11 +3,11 @@ import { Menu, X, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 
 const navItems = [
   ["Giới thiệu", "about"],
-  ["Sản phẩm", "products"],
+  ["Năng lực", "capability"],
   ["Phòng ban", "departments"],
   ["Hoạt động", "activities"],
   ["Tuyển dụng", "careers"],
-  ["Liên hệ", "contact"],
+  ["Liên hệ", "contact-info"],
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
@@ -45,7 +45,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               target="_blank"
               rel="noreferrer"
             >
-              Xem tin tuyển dụng <ArrowUpRight size={15} />
+              Tuyển dụng <ArrowUpRight size={15} />
             </a>
           </nav>
         </div>
@@ -63,21 +63,23 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 <small>GARMENT SOLUTION</small>
               </span>
             </a>
-            <p className="footer-copy">Nhà máy sản xuất hàng may mặc xuất khẩu Thanh Lương.</p>
+            <p className="footer-copy">
+              THANH LUONG GARMENT JSC. · Nhà máy sản xuất hàng may mặc tại Phú Thọ.
+            </p>
           </div>
           <div className="footer-contact">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=JMMG%2BRF%20L%C6%B0%C6%A1ng%20S%C6%A1n%20H%C3%B2a%20B%C3%ACnh"
+              href="https://www.google.com/maps/search/?api=1&query=Xuan+Duong+Hamlet+Cao+Duong+Commune+Phu+Tho+Vietnam"
               target="_blank"
               rel="noreferrer"
             >
-              <MapPin size={16} /> JMMG+RF Lương Sơn, Hòa Bình
+              <MapPin size={16} /> Xuân Dương, Cao Dương, Phú Thọ
             </a>
-            <a href="tel:+84852259777">
-              <Phone size={16} /> +84 85 225 9777
+            <a href="tel:+84966415791">
+              <Phone size={16} /> +84 966 415 791
             </a>
-            <a href="mailto:hr@thanhluong.vn">
-              <Mail size={16} /> hr@thanhluong.vn
+            <a href="mailto:phi.dh@thanhluong.vn">
+              <Mail size={16} /> phi.dh@thanhluong.vn
             </a>
           </div>
           <div className="footer-links">
@@ -98,7 +100,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
         <div className="container footer-bottom">
           <span>© 2026 May Thanh Lương</span>
-          <span>Thông tin website được cập nhật theo các kênh công khai chính thức.</span>
+          <span>Thông tin profile được cung cấp bởi doanh nghiệp.</span>
         </div>
       </footer>
     </>

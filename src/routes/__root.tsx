@@ -88,13 +88,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "May Thanh Lương — Nhà máy sản xuất hàng may mặc xuất khẩu tại Lương Sơn, Hòa Bình.",
+          "May Thanh Lương — Nhà máy sản xuất hàng may mặc xuất khẩu tại Xuân Dương, Cao Dương, Phú Thọ.",
       },
       { name: "author", content: "May Thanh Lương" },
       { property: "og:title", content: "May Thanh Lương | Garment Solution" },
       {
         property: "og:description",
-        content: "Nhà máy sản xuất hàng may mặc xuất khẩu Thanh Lương tại Lương Sơn, Hòa Bình.",
+        content:
+          "Nhà máy sản xuất hàng may mặc xuất khẩu Thanh Lương tại Xuân Dương, Cao Dương, Phú Thọ.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

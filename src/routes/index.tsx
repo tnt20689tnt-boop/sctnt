@@ -7,7 +7,9 @@ import {
   Mail,
   MapPin,
   Phone,
+  Ruler,
   Shirt,
+  ShieldCheck,
   Users,
   Waves,
 } from "lucide-react";
@@ -16,22 +18,60 @@ import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "May Thanh Lương | Garment Solution",
-      "Nhà máy sản xuất hàng may mặc xuất khẩu Thanh Lương tại Lương Sơn, Hòa Bình.",
+      "May Thanh Lương | Thanh Luong Garment JSC.",
+      "Hồ sơ năng lực nhà máy may mặc Thanh Lương: 15 chuyền, 650 nhân sự và năng lực 10–12 triệu sản phẩm mỗi năm theo profile 2026.",
     ),
   component: Home,
 });
 
-const verifiedFacts = [
-  "Sản xuất hàng may mặc xuất khẩu",
-  "Hoạt động từ tháng 01/2021",
-  "Lương Sơn, Hòa Bình",
+const products = [
+  ["Pullover", "/images/profile/page-42.jpg"],
+  ["Hoodies & Hoody Jackets", "/images/profile/page-43.jpg"],
+  ["Polo & T-shirt", "/images/profile/page-44.jpg"],
+  ["Outdoors", "/images/profile/page-45.jpg"],
+  ["Jogger & Pant", "/images/profile/page-55.jpg"],
+  ["Activewear", "/images/profile/page-58.jpg"],
+];
+
+const departments = [
+  "Costing",
+  "Materials Sourcing",
+  "Merchandising",
+  "Import-Export",
+  "Technical",
+  "Production Supervisor",
+  "QA / QC",
+  "Compliance & Admin",
+  "Accounting",
+  "Canteen, Doctor & Security",
+];
+
+const qaSteps = [
+  "Fabric & ACC Inspection",
+  "Cutting Panel QC",
+  "Printing / Embroidery QC",
+  "Inline & Endline QC",
+  "Packing & Finishing QC",
+  "Pre-final, Sample & Lab QA",
+];
+
+const brands = [
+  "Karl Lagerfeld",
+  "H&M",
+  "Michael Kors",
+  "Calvin Klein",
+  "GJ",
+  "DKNY",
+  "Champion",
+  "Tommy Jeans",
+  "Tommy Hilfiger",
 ];
 
 function Home() {
   return (
     <main id="top">
       <section className="hero-section">
+        <div className="hero-photo" aria-hidden="true" />
         <div className="hero-pattern" aria-hidden="true">
           <span />
           <span />
@@ -41,7 +81,7 @@ function Home() {
         <div className="container hero-layout">
           <div className="hero-copy">
             <p className="eyebrow">
-              <span className="eyebrow-dot" /> GARMENT SOLUTION · HÒA BÌNH
+              <span className="eyebrow-dot" /> THANH LUONG GARMENT JSC. · PHÚ THỌ
             </p>
             <h1>
               May nên những
@@ -49,39 +89,38 @@ function Home() {
               <em>giá trị bền lâu.</em>
             </h1>
             <p className="hero-lede">
-              May Thanh Lương là nhà máy sản xuất hàng may mặc xuất khẩu, mang tinh thần trẻ, quy
-              trình kỷ luật và niềm tự hào của người thợ may Việt Nam.
+              Nhà máy may mặc Việt Nam với quy trình kỷ luật, năng lực sản xuất quy mô và tinh thần
+              hợp tác dài hạn.
             </p>
             <div className="hero-actions">
-              <a className="button button-gold" href="#about">
-                Khám phá Thanh Lương <ArrowDownRight size={18} />
+              <a className="button button-gold" href="#capability">
+                Khám phá năng lực <ArrowDownRight size={18} />
               </a>
               <a className="button button-ghost" href="#careers">
                 Cơ hội nghề nghiệp <ArrowUpRight size={18} />
               </a>
             </div>
             <div className="hero-facts">
-              {verifiedFacts.map((fact) => (
-                <span key={fact}>
-                  <Check size={15} /> {fact}
-                </span>
-              ))}
+              <span>
+                <Check size={15} /> Thành lập 02/01/2021
+              </span>
+              <span>
+                <Check size={15} /> 650 nhân sự
+              </span>
+              <span>
+                <Check size={15} /> 15 chuyền may
+              </span>
             </div>
           </div>
-          <div className="hero-card-stack" aria-label="Thông tin nổi bật">
-            <div className="hero-card hero-card-main">
-              <div className="card-kicker">MAY THANH LƯƠNG</div>
-              <div className="card-monogram">
-                TL<span>G</span>
-              </div>
-              <div className="card-rule" />
-              <p>Con người tạo nên chất lượng. Chất lượng tạo nên niềm tin.</p>
+          <div className="hero-card-stack" aria-label="Thông tin năng lực nổi bật">
+            <div className="hero-photo-card">
+              <img src="/images/profile/page-14.jpg" alt="Xưởng may Thanh Lương" />
             </div>
-            <div className="hero-card hero-card-note">
+            <div className="hero-card-note">
               <Factory size={20} />
               <span>
-                <strong>Nhà máy may mặc xuất khẩu</strong>
-                <small>Thông tin được xác minh từ kênh công khai</small>
+                <strong>21.000 m² tổng diện tích</strong>
+                <small>13.000 m² khu vực sản xuất</small>
               </span>
             </div>
             <div className="hero-stamp">
@@ -109,9 +148,9 @@ function Home() {
               <span>Một chuẩn mực chung.</span>
             </h2>
             <p className="large-copy">
-              Theo thông tin công khai trên trang tuyển dụng, Thanh Lương bắt đầu hoạt động vào
-              tháng 01 năm 2021. Từ đó, nhà máy theo đuổi một cách làm rõ ràng: tôn trọng con người,
-              nhất quán trong công việc và cùng nhau tạo ra sản phẩm đạt chuẩn.
+              THANH LUONG GARMENT JSC. được thành lập ngày 02/01/2021. Theo profile doanh nghiệp
+              2026, nhà máy đặt tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ và tập trung vào các dòng
+              hàng knit, activewear và outdoors.
             </p>
             <div className="inline-link-row">
               <a href="https://www.facebook.com/MAYTHANHLUONG/" target="_blank" rel="noreferrer">
@@ -129,86 +168,109 @@ function Home() {
         </div>
       </section>
 
-      <section className="section section-dark" id="products">
+      <section className="section metrics-section" id="capability">
         <div className="container">
-          <div className="section-heading light-heading">
+          <div className="section-heading">
             <div>
               <span className="section-number">02 / Năng lực</span>
               <h2>Sản phẩm &amp; năng lực</h2>
             </div>
-            <p>Chúng tôi chỉ công bố những thông tin đã được xác minh.</p>
+            <p>Thông tin được trích từ Company Profile 2026 do doanh nghiệp cung cấp.</p>
           </div>
-          <div className="capability-grid">
-            <article className="capability-feature">
-              <div className="capability-icon">
-                <Shirt />
-              </div>
-              <span className="card-index">A01</span>
-              <h3>
-                Hàng may mặc
+          <div className="metric-grid">
+            <div>
+              <strong>10–12M</strong>
+              <span>
+                Sản phẩm / năm
                 <br />
-                xuất khẩu
-              </h3>
-              <p>Lĩnh vực hoạt động được giới thiệu công khai của May Thanh Lương.</p>
-              <a href="https://www.facebook.com/MAYTHANHLUONG/" target="_blank" rel="noreferrer">
-                Xem cập nhật công ty <ArrowUpRight size={15} />
-              </a>
-            </article>
-            <article className="capability-muted">
-              <span className="card-index">A02</span>
-              <h3>Danh mục sản phẩm</h3>
-              <p>
-                Thông tin chi tiết về dòng sản phẩm, tiêu chuẩn kỹ thuật và năng lực đơn hàng đang
-                được cập nhật. Vui lòng liên hệ để nhận thông tin chính thức.
-              </p>
-              <span className="status-pill">Đang cập nhật</span>
-            </article>
-            <article className="capability-muted">
-              <span className="card-index">A03</span>
-              <h3>Đối tác &amp; đơn hàng</h3>
-              <p>
-                Vui lòng liên hệ trực tiếp với May Thanh Lương cho các yêu cầu hợp tác và thông tin
-                năng lực hiện hành.
-              </p>
-              <a href="#contact">
-                Liên hệ với chúng tôi <ArrowUpRight size={15} />
-              </a>
-            </article>
+                kế hoạch 2026
+              </span>
+            </div>
+            <div>
+              <strong>650K–850K</strong>
+              <span>
+                Sản phẩm / tháng
+                <br />
+                năng lực hiện tại
+              </span>
+            </div>
+            <div>
+              <strong>15</strong>
+              <span>
+                Chuyền sản xuất
+                <br />
+                20–22 người / chuyền
+              </span>
+            </div>
+            <div>
+              <strong>500</strong>
+              <span>
+                Mẫu / tháng
+                <br />
+                sampling capacity
+              </span>
+            </div>
+          </div>
+          <div className="product-grid">
+            {products.map(([name, image]) => (
+              <article className="product-card" key={name}>
+                <img src={image} alt={name} />
+                <div>
+                  <span>PRODUCT CATEGORY</span>
+                  <h3>{name}</h3>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="brand-strip">
+            <span className="brand-strip-label">MAIN BRANDS</span>
+            {brands.map((brand) => (
+              <span key={brand}>{brand}</span>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section section-paper" id="departments">
+      <section className="section section-dark" id="departments">
         <div className="container">
-          <div className="section-heading">
+          <div className="section-heading light-heading">
             <div>
               <span className="section-number">03 / Con người</span>
-              <h2>Phòng ban</h2>
+              <h2>Đội ngũ vận hành</h2>
             </div>
-            <p>
-              Chúng tôi đang hoàn thiện danh sách thông tin chính thức về các phòng ban tại nhà máy.
-            </p>
+            <p>Sơ đồ tổ chức và QA/QC được thể hiện trong profile doanh nghiệp.</p>
           </div>
-          <div className="departments-panel">
-            <div className="department-signal">
+          <div className="departments-layout">
+            <div className="department-intro">
               <Users size={32} />
-              <span>TEAM / TL</span>
-            </div>
-            <div>
-              <h3>Mỗi vị trí đều tạo nên một đường may hoàn chỉnh.</h3>
+              <h3>Mỗi vị trí tạo nên một đường may hoàn chỉnh.</h3>
               <p>
-                Thông tin chi tiết về các phòng ban, vai trò và đầu mối liên hệ sẽ được cập nhật sau
-                khi được xác nhận chính thức.
+                Từ sourcing, kỹ thuật và sản xuất đến compliance, hành chính và chất lượng — các bộ
+                phận phối hợp trong một chuỗi vận hành thống nhất.
               </p>
-              <a className="text-link" href="mailto:hr@thanhluong.vn">
-                Gửi câu hỏi tới HR <ArrowUpRight size={15} />
-              </a>
             </div>
-            <div className="department-lines" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
+            <div className="department-list">
+              {departments.map((department, index) => (
+                <div key={department}>
+                  <span>0{index + 1}</span>
+                  {department}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="qa-panel">
+            <div>
+              <ShieldCheck size={28} />
+              <span>QA / QC FLOW</span>
+            </div>
+            <p>Kiểm soát xuyên suốt từ nguyên phụ liệu đến thành phẩm</p>
+            <div className="qa-steps">
+              {qaSteps.map((step, index) => (
+                <div key={step}>
+                  <b>{String(index + 1).padStart(2, "0")}</b>
+                  {step}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -218,8 +280,8 @@ function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <span className="section-number">04 / Cập nhật</span>
-              <h2>Hoạt động công ty</h2>
+              <span className="section-number">04 / Hoạt động</span>
+              <h2>Nhịp sống nhà máy</h2>
             </div>
             <a
               className="text-link"
@@ -230,33 +292,23 @@ function Home() {
               Xem thêm trên Facebook <ArrowUpRight size={15} />
             </a>
           </div>
-          <div className="activity-layout">
-            <div className="activity-image-card">
-              <div className="activity-image-mark">TLG</div>
-              <span className="activity-caption">MAY THANH LƯƠNG / OFFICIAL</span>
-            </div>
-            <div className="activity-list">
-              <article>
-                <span className="activity-tag">CÔNG TY</span>
-                <h3>Câu chuyện nhà máy được cập nhật trên kênh chính thức.</h3>
-                <p>Theo dõi các bài đăng mới nhất về hoạt động của May Thanh Lương.</p>
-                <a href="https://www.facebook.com/MAYTHANHLUONG/" target="_blank" rel="noreferrer">
-                  Mở Facebook công ty <ArrowUpRight size={15} />
-                </a>
-              </article>
-              <article>
-                <span className="activity-tag gold-tag">CỘNG ĐỒNG TUYỂN DỤNG</span>
-                <h3>Thông tin việc làm và cơ hội gia nhập đội ngũ.</h3>
-                <p>Kênh tuyển dụng Thanh Lương là nơi cập nhật thông tin dành cho ứng viên.</p>
-                <a
-                  href="https://www.facebook.com/Tuyendungthanhluong/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Mở Facebook tuyển dụng <ArrowUpRight size={15} />
-                </a>
-              </article>
-            </div>
+          <div className="activity-gallery">
+            <figure className="gallery-large">
+              <img src="/images/profile/page-24.jpg" alt="Khu vực chuyền may" />
+              <figcaption>SEWING DEPARTMENT / PRODUCTION FLOOR</figcaption>
+            </figure>
+            <figure>
+              <img src="/images/profile/page-29.jpg" alt="Khu vực kiểm soát chất lượng" />
+              <figcaption>QUALITY CONTROL</figcaption>
+            </figure>
+            <figure>
+              <img src="/images/profile/page-19.jpg" alt="Kho hàng Thanh Lương" />
+              <figcaption>WAREHOUSE</figcaption>
+            </figure>
+            <figure>
+              <img src="/images/profile/page-40.jpg" alt="Hoạt động đội ngũ" />
+              <figcaption>TEAM / COMMUNITY</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -271,8 +323,8 @@ function Home() {
               <em>đường may tiếp theo?</em>
             </h2>
             <p>
-              Thanh Lương là một công ty trẻ trong lĩnh vực sản xuất hàng may mặc xuất khẩu. Xem
-              thông tin tuyển dụng mới nhất trên kênh chính thức.
+              Thông tin vai trò, yêu cầu và thời gian nhận hồ sơ được cập nhật trực tiếp trên kênh
+              tuyển dụng Thanh Lương.
             </p>
             <a
               className="button button-gold"
@@ -288,14 +340,12 @@ function Home() {
               <Waves size={22} />
               <span>CAREER NOTE</span>
             </div>
-            <h3>Thông tin tuyển dụng chính thức</h3>
-            <p>
-              Vai trò, yêu cầu và thời gian nhận hồ sơ được cập nhật trực tiếp trên trang Tuyển dụng
-              Thanh Lương.
-            </p>
+            <h3>Đi cùng một nhà máy đang lớn lên.</h3>
+            <p>Hãy liên hệ qua Facebook tuyển dụng để nhận thông tin mới nhất từ đội ngũ.</p>
             <div className="career-contact">
               <Mail size={16} />
               <a href="mailto:hr@thanhluong.vn">hr@thanhluong.vn</a>
+              <small>kênh tuyển dụng Facebook</small>
             </div>
           </div>
         </div>
@@ -310,43 +360,53 @@ function Home() {
               <br />
               <span>điều bạn cần.</span>
             </h2>
+            <p className="contact-source">
+              Địa chỉ, điện thoại và email dưới đây ưu tiên theo Company Profile 2026.
+            </p>
           </div>
           <div className="contact-cards">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=JMMG%2BRF%20L%C6%B0%C6%A1ng%20S%C6%A1n%20H%C3%B2a%20B%C3%ACnh"
+              href="https://www.google.com/maps/search/?api=1&query=Xuan+Duong+Hamlet+Cao+Duong+Commune+Phu+Tho+Vietnam"
               target="_blank"
               rel="noreferrer"
             >
               <MapPin />
               <span>
-                <small>ĐỊA ĐIỂM</small>
-                <strong>JMMG+RF Lương Sơn, Hòa Bình</strong>
+                <small>ĐỊA CHỈ NHÀ MÁY</small>
+                <strong>Xuân Dương, xã Cao Dương, tỉnh Phú Thọ</strong>
               </span>
               <ArrowUpRight size={17} />
             </a>
-            <a href="tel:+84852259777">
+            <a href="tel:+84966415791">
               <Phone />
               <span>
                 <small>ĐIỆN THOẠI</small>
-                <strong>+84 85 225 9777</strong>
+                <strong>+84 966 415 791</strong>
               </span>
               <ArrowUpRight size={17} />
             </a>
-            <a href="mailto:hr@thanhluong.vn">
+            <a href="mailto:phi.dh@thanhluong.vn">
               <Mail />
               <span>
-                <small>EMAIL TUYỂN DỤNG</small>
-                <strong>hr@thanhluong.vn</strong>
+                <small>EMAIL CÔNG TY</small>
+                <strong>phi.dh@thanhluong.vn</strong>
               </span>
               <ArrowUpRight size={17} />
             </a>
+            <div className="contact-meta">
+              <Ruler size={17} />
+              <span>
+                <small>QUY MÔ</small>
+                <strong>21.000 m² tổng diện tích · 13.000 m² sản xuất</strong>
+              </span>
+            </div>
           </div>
         </div>
       </section>
       <div className="site-credit">
         <div className="container">
           <span>May Thanh Lương</span>
-          <span>Website giới thiệu doanh nghiệp</span>
+          <span>Website giới thiệu doanh nghiệp · Profile 2026</span>
         </div>
       </div>
     </main>
