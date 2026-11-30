@@ -2,12 +2,13 @@ import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 
 const navItems = [
-  ["Giới thiệu", "about"],
-  ["Năng lực", "capability"],
-  ["Phòng ban", "departments"],
-  ["Hoạt động", "activities"],
-  ["Tuyển dụng", "careers"],
-  ["Liên hệ", "contact-info"],
+  ["Giới thiệu", "/gioi-thieu"],
+  ["Năng lực", "/nang-luc"],
+  ["Sản phẩm", "/san-pham"],
+  ["Đội ngũ", "/doi-ngu"],
+  ["Hoạt động", "/hoat-dong"],
+  ["Tuyển dụng", "/tuyen-dung"],
+  ["Liên hệ", "/lien-he"],
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
@@ -17,7 +18,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#top" onClick={() => setOpen(false)}>
+          <a className="brand" href="/" onClick={() => setOpen(false)}>
             <span className="brand-mark" aria-hidden="true">
               TL
             </span>
@@ -36,8 +37,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             {open ? <X /> : <Menu />}
           </button>
           <nav id="primary-navigation" className={`nav ${open ? "mobile-open" : ""}`} aria-label="Điều hướng chính">
-            {navItems.map(([label, id]) => (
-              <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+            {navItems.map(([label, path]) => (
+              <a key={path} href={path} onClick={() => setOpen(false)}>
                 {label}
               </a>
             ))}
@@ -56,7 +57,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="footer" id="contact">
         <div className="container footer-grid">
           <div>
-            <a className="brand footer-brand" href="#top">
+            <a className="brand footer-brand" href="/">
               <span className="brand-mark" aria-hidden="true">
                 TL
               </span>
