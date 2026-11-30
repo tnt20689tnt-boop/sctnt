@@ -361,7 +361,8 @@ function Home() {
               <span>điều bạn cần.</span>
             </h2>
             <p className="contact-source">
-              Địa chỉ, điện thoại và email dưới đây ưu tiên theo Company Profile 2026.
+              Địa chỉ theo Company Profile 2026; điện thoại và email theo thông tin Facebook công
+              ty.
             </p>
           </div>
           <div className="contact-cards">
@@ -377,19 +378,19 @@ function Home() {
               </span>
               <ArrowUpRight size={17} />
             </a>
-            <a href="tel:+84966415791">
+            <a href="tel:+84852259777">
               <Phone />
               <span>
                 <small>ĐIỆN THOẠI</small>
-                <strong>+84 966 415 791</strong>
+                <strong>+84 85 225 9777</strong>
               </span>
               <ArrowUpRight size={17} />
             </a>
-            <a href="mailto:phi.dh@thanhluong.vn">
+            <a href="mailto:hr@thanhluong.vn">
               <Mail />
               <span>
                 <small>EMAIL CÔNG TY</small>
-                <strong>phi.dh@thanhluong.vn</strong>
+                <strong>hr@thanhluong.vn</strong>
               </span>
               <ArrowUpRight size={17} />
             </a>
