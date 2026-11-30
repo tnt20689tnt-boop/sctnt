@@ -1461,3 +1461,62 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+
+/* Dedicated company sub-pages */
+.page-heading {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(76px, 10vw, 132px) 0 72px;
+  color: #fff;
+  background: var(--navy);
+}
+.page-heading::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  top: -190px;
+  border: 1px solid rgba(210, 176, 105, 0.28);
+  border-radius: 50%;
+  box-shadow: 0 0 0 45px rgba(210, 176, 105, 0.035), 0 0 0 90px rgba(210, 176, 105, 0.025);
+  pointer-events: none;
+}
+.page-heading .container {
+  position: relative;
+  z-index: 1;
+}
+.page-heading .overline {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.page-heading h1 {
+  max-width: 850px;
+  color: #fff;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+.page-heading p {
+  max-width: 660px;
+  margin-top: 22px;
+  color: rgba(255,255,255,.72);
+  font-size: 15px;
+  line-height: 1.9;
+}
+.about-feature-image {
+  width: 100%;
+  min-height: 300px;
+  max-height: 480px;
+  object-fit: cover;
+}
+@media (max-width: 700px) {
+  .page-heading { padding: 72px 0 54px; }
+  .page-heading h1 { font-size: clamp(36px, 10vw, 52px); }
+  .about-feature-image { min-height: 220px; }
+}
