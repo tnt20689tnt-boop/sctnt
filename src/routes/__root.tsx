@@ -84,18 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "May Thanh Lương | Garment Solution" },
+      { title: "THANH LUONG., JSC | Garment Solution" },
       {
         name: "description",
         content:
-          "May Thanh Lương — Nhà máy sản xuất hàng may mặc xuất khẩu tại Xuân Dương, Cao Dương, Phú Thọ.",
+          "THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY — Nhà máy sản xuất hàng may mặc tại Xuân Dương, Cao Dương, Phú Thọ.",
       },
-      { name: "author", content: "May Thanh Lương" },
-      { property: "og:title", content: "May Thanh Lương | Garment Solution" },
+      { name: "author", content: "THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY" },
+      { property: "og:title", content: "THANH LUONG., JSC | Garment Solution" },
       {
         property: "og:description",
         content:
-          "Nhà máy sản xuất hàng may mặc xuất khẩu Thanh Lương tại Xuân Dương, Cao Dương, Phú Thọ.",
+          "Nhà máy sản xuất hàng may mặc của THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY tại Xuân Dương, Cao Dương, Phú Thọ.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
