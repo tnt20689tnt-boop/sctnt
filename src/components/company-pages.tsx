@@ -5,7 +5,7 @@ function PageHero({ number, title, lead }: { number: string; title: string; lead
   return (
     <section className="page-heading">
       <div className="container">
-        <span className="overline">THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY · {number}</span>
+        <span className="overline">THANH LUONG., JSC · {number}</span>
         <h1>{title}</h1>
         <p>{lead}</p>
       </div>
