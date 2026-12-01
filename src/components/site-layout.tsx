@@ -2,13 +2,13 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 
 const navItems = [
-  ["Giới thiệu", "/gioi-thieu"],
-  ["Năng lực", "/nang-luc"],
-  ["Sản phẩm", "/san-pham"],
-  ["Đội ngũ", "/doi-ngu"],
-  ["Hoạt động", "/hoat-dong"],
-  ["Tuyển dụng", "/tuyen-dung"],
-  ["Liên hệ", "/lien-he"],
+  ["Giới thiệu", "About", "/gioi-thieu"],
+  ["Năng lực", "Capabilities", "/nang-luc"],
+  ["Sản phẩm", "Products", "/san-pham"],
+  ["Đội ngũ", "Our Team", "/doi-ngu"],
+  ["Hoạt động", "Activities", "/hoat-dong"],
+  ["Tuyển dụng", "Careers", "/tuyen-dung"],
+  ["Liên hệ", "Contact", "/lien-he"],
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
@@ -21,6 +21,137 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
     window.localStorage.setItem("tlg-language", language);
+
+    const dictionary: Record<string, string> = {
+      "Một tập thể trẻ. Một chuẩn mực chung.": "A young team. One shared standard.",
+      "May nên những": "Crafting",
+      "giá trị bền lâu.": "lasting value.",
+      "Nhà máy may mặc Việt Nam với quy trình kỷ luật, năng lực sản xuất quy mô và tinh thần hợp tác dài hạn.": "A Vietnamese garment manufacturer with disciplined processes, strong production capacity and a long-term partnership mindset.",
+      "Khám phá năng lực": "Explore our capabilities",
+      "Cơ hội nghề nghiệp": "Career opportunities",
+      "Thành lập 02/01/2021": "Established 02 Jan 2021",
+      "650 nhân sự": "650 employees",
+      "15 chuyền may": "15 sewing lines",
+      "Cuộn để khám phá": "Scroll to explore",
+      "Giới thiệu": "About",
+      "Năng lực": "Capabilities",
+      "Sản phẩm": "Products",
+      "Đội ngũ": "Our Team",
+      "Hoạt động": "Activities",
+      "Tuyển dụng": "Careers",
+      "Liên hệ": "Contact",
+      "Một tập thể trẻ.": "A young team.",
+      "Một chuẩn mực chung.": "One shared standard.",
+      "Theo dõi Facebook công ty": "Follow our company on Facebook",
+      "Xem kênh tuyển dụng": "Visit our recruitment channel",
+      "Sản phẩm & năng lực": "Products & Capabilities",
+      "Thông tin được trích từ Company Profile 2026 do doanh nghiệp cung cấp.": "Information is taken from the company's 2026 Company Profile.",
+      "Sản phẩm / năm": "Products / year",
+      "kế hoạch 2026": "2026 plan",
+      "Sản phẩm / tháng": "Products / month",
+      "năng lực hiện tại": "Current capacity",
+      "Chuyền sản xuất": "Production lines",
+      "20–22 người / chuyền": "20–22 people / line",
+      "Mẫu / tháng": "Samples / month",
+      "Đội ngũ vận hành": "Our people at work",
+      "Sơ đồ tổ chức và QA/QC được thể hiện trong profile doanh nghiệp.": "The organization chart and QA/QC process are shown in the company profile.",
+      "Mỗi vị trí tạo nên một đường may hoàn chỉnh.": "Every role contributes to a finished garment.",
+      "Từ sourcing, kỹ thuật và sản xuất đến compliance, hành chính và chất lượng — các bộ phận phối hợp trong một chuỗi vận hành thống nhất.": "From sourcing, technical and production to compliance, administration and quality, our teams work together in one integrated operation.",
+      "Kiểm soát xuyên suốt từ nguyên phụ liệu đến thành phẩm": "End-to-end quality control, from materials to finished goods",
+      "Nhịp sống nhà máy": "Life at the factory",
+      "Xem thêm trên Facebook": "See more on Facebook",
+      "Sẵn sàng tạo nên": "Ready to create",
+      "đường may tiếp theo?": "the next great seam?",
+      "Thông tin vai trò, yêu cầu và thời gian nhận hồ sơ được cập nhật trực tiếp trên kênh tuyển dụng Thanh Lương.": "Role details, requirements and application dates are updated on Thanh Luong's official recruitment channel.",
+      "Xem tin tuyển dụng": "View job openings",
+      "Đi cùng một nhà máy đang lớn lên.": "Grow with an expanding factory.",
+      "Hãy liên hệ qua Facebook tuyển dụng để nhận thông tin mới nhất từ đội ngũ.": "Contact our recruitment team on Facebook for the latest updates.",
+      "Cùng nói về": "Let's talk about",
+      "điều bạn cần.": "what you need.",
+      "Địa chỉ theo Company Profile 2026; điện thoại và email theo Facebook công ty.": "Address from Company Profile 2026; phone and email from the company's Facebook page.",
+      "ĐỊA CHỈ NHÀ MÁY": "FACTORY ADDRESS",
+      "ĐIỆN THOẠI": "PHONE",
+      "EMAIL CÔNG TY": "COMPANY EMAIL",
+      "QUY MÔ": "SCALE",
+      "Website giới thiệu doanh nghiệp · Profile 2026": "Company website · Profile 2026",
+      "Tìm hiểu về THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY, quy mô nhà máy và năng lực sản xuất tại Phú Thọ.": "Discover THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY, its factory scale and manufacturing capabilities in Phu Tho.",
+      "VỀ CHÚNG TÔI": "ABOUT US",
+      "May nên những giá trị bền lâu.": "Crafting lasting value.",
+      "được thành lập ngày 02/01/2021, hoạt động trong lĩnh vực sản xuất hàng may mặc. Nhà máy đặt tại thôn Xuân Dương, xã Cao Dương, tỉnh Phú Thọ, Việt Nam.": "was established on 2 January 2021 and operates in garment manufacturing. The factory is located in Xuan Duong, Cao Duong, Phu Tho Province, Vietnam.",
+      "Với đội ngũ nhân sự và các bộ phận chuyên môn phối hợp xuyên suốt, công ty tập trung vào các dòng hàng knitwear, activewear và outdoor, hướng đến quy trình sản xuất kỷ luật, chất lượng ổn định và hợp tác dài hạn.": "With coordinated teams and specialist departments, the company focuses on knitwear, activewear and outdoor apparel, with disciplined production, consistent quality and long-term partnerships.",
+      "Năm thành lập": "Year established",
+      "Nhân sự theo profile 2026": "Employees (2026 profile)",
+      "Chuyền sản xuất": "Production lines",
+      "Tổng diện tích nhà máy": "Total factory area",
+      "Video giới thiệu Thanh Lương": "Introducing Thanh Luong",
+      "Khám phá doanh nghiệp qua video giới thiệu.": "Discover our company in this introduction video.",
+      "Tổng quan vị trí nhà máy": "Factory location overview",
+      "Phối cảnh tổng thể nhà máy được giới thiệu trong Company Profile 2026. Khuôn viên nhà máy có tổng diện tích 21.000 m², trong đó diện tích sản xuất là 13.000 m².": "The factory overview is presented in Company Profile 2026. The site covers 21,000 m², including 13,000 m² of production space.",
+      "Tổng diện tích": "Total area",
+      "Diện tích sản xuất": "Production area",
+      "Mở Google Maps và chỉ đường": "Open Google Maps & get directions",
+      "KẾT NỐI GIAO THÔNG": "TRANSPORT CONNECTIONS",
+      "Khoảng 80 km · khoảng 2 giờ đi ô tô theo Company Profile 2026": "Approx. 80 km · around 2 hours by car, according to Company Profile 2026",
+      "Khoảng 166 km · khoảng 2 giờ 50 phút đi ô tô theo Company Profile 2026": "Approx. 166 km · around 2 hours 50 minutes by car, according to Company Profile 2026",
+      "Toàn cảnh chuyền may": "Sewing line overview",
+      "Không gian sản xuất": "Production area",
+      "Danh mục sản phẩm": "Product portfolio",
+      "Các dòng hàng may mặc được giới thiệu trong hồ sơ năng lực doanh nghiệp.": "Garment categories featured in the company's profile.",
+      "Những dòng hàng chủ lực": "Our key product categories",
+      "Hình ảnh tham khảo từ Company Profile 2026.": "Images from Company Profile 2026.",
+      "Đội ngũ & phòng ban": "Teams & Departments",
+      "Khám phá từng bộ phận chuyên môn qua hình ảnh thực tế trong Company Profile 2026.": "Explore each specialist department through actual images from Company Profile 2026.",
+      "Năng lực sản xuất": "Manufacturing capabilities",
+      "Quy mô nhà máy, năng lực chuyền may và quy trình kiểm soát chất lượng theo Company Profile 2026.": "Factory scale, sewing-line capacity and quality-control processes from Company Profile 2026.",
+      "Sẵn sàng cho những đơn hàng dài hạn.": "Ready for long-term orders.",
+      "Hoạt động": "Activities",
+      "Không gian sản xuất, hoạt động đội ngũ và những hình ảnh từ hồ sơ doanh nghiệp.": "Production spaces, team activities and images from the company profile.",
+      "Cùng phát triển với Thanh Lương": "Grow with Thanh Luong",
+      "Thông tin tuyển dụng và cơ hội nghề nghiệp được cập nhật qua kênh tuyển dụng chính thức.": "Recruitment information and career opportunities are updated through our official recruitment channel.",
+      "Sẵn sàng tạo nên đường may tiếp theo?": "Ready to create the next great seam?",
+      "Thanh Lương chào đón những ứng viên mong muốn làm việc trong môi trường sản xuất chuyên nghiệp, phối hợp và phát triển cùng tập thể.": "Thanh Luong welcomes candidates seeking a professional manufacturing environment where teams collaborate and grow together.",
+      "Kết nối với bộ phận tuyển dụng.": "Connect with our recruitment team.",
+      "Vui lòng xem tin mới nhất và hướng dẫn ứng tuyển trên trang Facebook tuyển dụng.": "Please visit our recruitment Facebook page for the latest openings and application instructions.",
+      "Liên hệ với chúng tôi": "Contact us",
+      "Kết nối với THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY để trao đổi về hợp tác, sản xuất và cơ hội nghề nghiệp.": "Contact THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY to discuss partnerships, manufacturing and career opportunities.",
+      "Cùng nói về điều bạn cần.": "Let's talk about what you need.",
+      "Thông tin liên hệ theo hồ sơ doanh nghiệp và kênh Facebook công ty.": "Contact details from the company profile and official Facebook page.",
+      "COMPANY INTRODUCTION": "COMPANY INTRODUCTION",
+      "FACTORY OVERVIEW": "FACTORY OVERVIEW",
+      "FACTORY MASTER PLAN": "FACTORY MASTER PLAN",
+      "PRODUCT PORTFOLIO": "PRODUCT PORTFOLIO",
+      "CAREER OPPORTUNITIES": "CAREER OPPORTUNITIES",
+    };
+
+    const originals = new WeakMap<Text, string>();
+    const translateNode = (node: Text) => {
+      if (!originals.has(node)) originals.set(node, node.data);
+      const original = originals.get(node) ?? node.data;
+      let translated = original;
+      if (language === "en") {
+        for (const [vi, en] of Object.entries(dictionary).sort((a, b) => b[0].length - a[0].length)) {
+          translated = translated.split(vi).join(en);
+        }
+      }
+      if (node.data !== translated) node.data = translated;
+    };
+    const scan = (root: ParentNode) => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) translateNode(node as Text);
+    };
+    scan(document.body);
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        if (record.type === "characterData" && record.target.nodeType === Node.TEXT_NODE) translateNode(record.target as Text);
+        record.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) translateNode(node as Text);
+          else if (node instanceof Element) scan(node);
+        });
+      }
+    });
+    observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+    return () => observer.disconnect();
   }, [language]);
 
   return (
@@ -61,13 +192,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             className={`nav ${open ? "mobile-open" : ""}`}
             aria-label="Điều hướng chính"
           >
-            {navItems.map(([label, path]) => (
+            {navItems.map(([label, english, path]) => (
               <a key={path} href={path} onClick={() => setOpen(false)}>
                 {label}
               </a>
             ))}
             <a className="nav-cta" href="/tuyen-dung">
-              Tuyển dụng <ArrowUpRight size={15} />
+              {language === "en" ? "Careers" : "Tuyển dụng"} <ArrowUpRight size={15} />
             </a>
           </nav>
         </div>
