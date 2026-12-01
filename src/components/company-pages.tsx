@@ -1,5 +1,5 @@
-import { ArrowUpRight, ShieldCheck, Users, Mail, Phone, MapPin } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowUpRight, ShieldCheck, Users, Mail, Phone, MapPin, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 
 function PageHero({ number, title, lead }: { number: string; title: string; lead: string }) {
   return (
@@ -17,10 +17,56 @@ function PageSection({ children }: { children: ReactNode }) {
   return <section className="section"><div className="container">{children}</div></section>;
 }
 
+function OverviewCarousel() {
+  const slides = [
+    { src: "/images/profile/page-13.jpg", title: "Toàn cảnh chuyền may", note: "Không gian sản xuất và đội ngũ công nhân tại nhà máy" },
+    { src: "/images/profile/page-14.jpg", title: "Không gian sản xuất", note: "Hình ảnh khu vực chuyền may trong Company Profile 2026" },
+  ];
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setActive((value) => (value + 1) % slides.length), 5500);
+    return () => window.clearInterval(timer);
+  }, [playing, slides.length]);
+  const slide = slides[active];
+  return <section className="overview-section">
+    <div className="overview-heading"><div><span className="section-number">FACTORY OVERVIEW</span><h2>Nhịp sống bên trong nhà máy</h2></div><span className="overview-counter">0{active + 1} / 0{slides.length}</span></div>
+    <div className="overview-carousel">
+      <img key={slide.src} className="overview-photo" src={slide.src} alt={slide.title} />
+      <div className="overview-caption"><span>{slide.title}</span><small>{slide.note}</small></div>
+      <div className="overview-controls">
+        <button type="button" aria-label="Ảnh trước" onClick={() => setActive((active + slides.length - 1) % slides.length)}><ChevronLeft /></button>
+        <button type="button" aria-label={playing ? "Tạm dừng trình chiếu" : "Tiếp tục trình chiếu"} onClick={() => setPlaying(!playing)}>{playing ? <Pause /> : <Play />}</button>
+        <button type="button" aria-label="Ảnh tiếp theo" onClick={() => setActive((active + 1) % slides.length)}><ChevronRight /></button>
+      </div>
+      <div className="overview-progress"><span key={active} className={playing ? "is-playing" : ""} /></div>
+    </div>
+  </section>;
+}
+
 export function AboutPage() {
-  return <main><PageHero number="01 / GIỚI THIỆU" title="Một tập thể trẻ. Một chuẩn mực chung." lead="Tìm hiểu về THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY, định hướng hoạt động và hành trình phát triển của nhà máy." />
-    <PageSection><div className="departments-layout"><div><span className="section-number">VỀ CHÚNG TÔI</span><h2>May nên những giá trị bền lâu.</h2><p className="large-copy">THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY được thành lập ngày 02/01/2021, hoạt động trong lĩnh vực sản xuất hàng may mặc. Nhà máy đặt tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ.</p><p>Với đội ngũ nhân sự và các bộ phận chuyên môn phối hợp xuyên suốt, công ty hướng đến quy trình sản xuất kỷ luật, chất lượng ổn định và hợp tác dài hạn.</p></div><img className="about-feature-image" src="/images/profile/page-14.jpg" alt="Nhà máy THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY" /></div>
-    <div className="metric-grid"><div><strong>2021</strong><span>Năm thành lập</span></div><div><strong>650</strong><span>Nhân sự theo profile 2026</span></div><div><strong>15</strong><span>Chuyền may</span></div><div><strong>21.000 m²</strong><span>Tổng diện tích</span></div></div></PageSection></main>;
+  return <main>
+    <PageHero number="01 / GIỚI THIỆU" title="Một tập thể trẻ. Một chuẩn mực chung." lead="Tìm hiểu về THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY, quy mô nhà máy và năng lực sản xuất tại Phú Thọ." />
+    <PageSection>
+      <div className="departments-layout about-intro-layout">
+        <div><span className="section-number">VỀ CHÚNG TÔI</span><h2>May nên những giá trị bền lâu.</h2>
+          <p className="large-copy">THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY được thành lập ngày 02/01/2021, hoạt động trong lĩnh vực sản xuất hàng may mặc. Nhà máy đặt tại thôn Xuân Dương, xã Cao Dương, tỉnh Phú Thọ, Việt Nam.</p>
+          <p>Với đội ngũ nhân sự và các bộ phận chuyên môn phối hợp xuyên suốt, công ty tập trung vào các dòng hàng knitwear, activewear và outdoor, hướng đến quy trình sản xuất kỷ luật, chất lượng ổn định và hợp tác dài hạn.</p>
+        </div>
+        <img className="about-feature-image" src="/images/profile/page-14.jpg" alt="Không gian sản xuất tại nhà máy Thanh Lương" />
+      </div>
+      <div className="metric-grid"><div><strong>2021</strong><span>Năm thành lập</span></div><div><strong>650</strong><span>Nhân sự theo profile 2026</span></div><div><strong>15</strong><span>Chuyền sản xuất</span></div><div><strong>21.000 m²</strong><span>Tổng diện tích nhà máy</span></div></div>
+    </PageSection>
+    <PageSection>
+      <div className="factory-layout">
+        <div className="factory-layout-copy"><span className="section-number">FACTORY MASTER PLAN</span><h2>Tổng quan vị trí nhà máy</h2><p>Phối cảnh tổng thể nhà máy được giới thiệu trong Company Profile 2026. Khuôn viên nhà máy có tổng diện tích 21.000 m², trong đó diện tích sản xuất là 13.000 m².</p><div className="factory-facts"><span><b>21.000 m²</b>Tổng diện tích</span><span><b>13.000 m²</b>Diện tích sản xuất</span></div></div>
+        <div className="factory-map-panel"><iframe title="Bản đồ vị trí nhà máy May Thanh Lương" src="https://www.google.com/maps?q=Xuan%20Duong%20Hamlet%2C%20Cao%20Duong%20Commune%2C%20Phu%20Tho%2C%20Vietnam&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><a href="https://www.google.com/maps/dir/?api=1&destination=Xuan+Duong+Hamlet%2C+Cao+Duong+Commune%2C+Phu+Tho%2C+Vietnam" target="_blank" rel="noreferrer">Mở Google Maps và chỉ đường <ArrowUpRight size={16}/></a></div>
+      </div>
+      <div className="distance-grid"><div><span className="section-number">KẾT NỐI GIAO THÔNG</span><strong>Sân bay Nội Bài</strong><p>Khoảng 80 km · khoảng 2 giờ đi ô tô theo Company Profile 2026</p></div><div><span className="section-number">KẾT NỐI GIAO THÔNG</span><strong>Cảng Hải Phòng</strong><p>Khoảng 166 km · khoảng 2 giờ 50 phút đi ô tô theo Company Profile 2026</p></div></div>
+    </PageSection>
+    <PageSection><OverviewCarousel /></PageSection>
+  </main>;
 }
 
 export function CapabilityPage() {
