@@ -18,7 +18,7 @@ import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "May Thanh Lương | Thanh Luong Garment JSC.",
+      "THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY | THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY",
       "Hồ sơ năng lực nhà máy may mặc Thanh Lương: 15 chuyền, 650 nhân sự và năng lực 10–12 triệu sản phẩm mỗi năm theo profile 2026.",
     ),
   component: Home,
@@ -81,7 +81,7 @@ function Home() {
         <div className="container hero-layout">
           <div className="hero-copy">
             <p className="eyebrow">
-              <span className="eyebrow-dot" /> THANH LUONG GARMENT JSC. · PHÚ THỌ
+              <span className="eyebrow-dot" /> THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY · PHÚ THỌ
             </p>
             <h1>
               May nên những
@@ -114,7 +114,7 @@ function Home() {
           </div>
           <div className="hero-card-stack" aria-label="Thông tin năng lực nổi bật">
             <div className="hero-photo-card">
-              <img src="/images/profile/page-14.jpg" alt="Xưởng may Thanh Lương" />
+              <img src="/images/profile/page-14.jpg" alt="Xưởng THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY" />
             </div>
             <div className="hero-card-note">
               <Factory size={20} />
@@ -148,7 +148,7 @@ function Home() {
               <span>Một chuẩn mực chung.</span>
             </h2>
             <p className="large-copy">
-              THANH LUONG GARMENT JSC. được thành lập ngày 02/01/2021. Theo profile doanh nghiệp
+              THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY được thành lập ngày 02/01/2021. Theo profile doanh nghiệp
               2026, nhà máy đặt tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ và tập trung vào các dòng
               hàng knit, activewear và outdoors.
             </p>
@@ -405,7 +405,7 @@ function Home() {
       </section>
       <div className="site-credit">
         <div className="container">
-          <span>May Thanh Lương</span>
+          <span>THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY</span>
           <span>Website giới thiệu doanh nghiệp · Profile 2026</span>
         </div>
       </div>
