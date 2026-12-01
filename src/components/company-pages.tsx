@@ -84,9 +84,9 @@ export function ProductsPage() {
 
 export function TeamPage() {
  const departments = [
-  { name: "Sourcing Materials", vi: "Thu mua & cung ứng nguyên phụ liệu", image: "page-37.jpg", detail: "Kết nối nhà cung cấp, tìm kiếm và phát triển nguồn nguyên phụ liệu." },
+  { name: "Sourcing Materials", vi: "Thu mua & cung ứng nguyên phụ liệu", image: "page-53.jpg", detail: "Kết nối nhà cung cấp, tìm kiếm và phát triển nguồn nguyên phụ liệu." },
   { name: "Costing", vi: "Phòng tính giá", image: "page-38.jpg", detail: "Phân tích định mức và xây dựng báo giá cho từng đơn hàng." },
-  { name: "Merchandising", vi: "Phòng quản lý đơn hàng", image: "page-39.jpg", detail: "Theo dõi tiến độ đơn hàng và phối hợp giữa khách hàng với nhà máy." },
+  { name: "Merchandising", vi: "Phòng quản lý đơn hàng", image: "page-52.jpg", detail: "Theo dõi tiến độ đơn hàng và phối hợp giữa khách hàng với nhà máy." },
   { name: "Import – Export", vi: "Xuất nhập khẩu", image: "page-19.jpg", detail: "Phối hợp chứng từ, kho vận và luồng hàng xuất nhập khẩu." },
   { name: "Technical", vi: "Phòng kỹ thuật", image: "page-32.jpg", detail: "Theo dõi tài liệu kỹ thuật, mẫu và hướng dẫn sản xuất." },
   { name: "Production Supervisor", vi: "Quản lý sản xuất", image: "page-24.jpg", detail: "Điều phối chuyền may, nhân lực và tiến độ sản xuất." },
