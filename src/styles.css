@@ -1750,3 +1750,128 @@ html {
   .language-bar { min-height: 32px; }
   .language-switch { gap: 8px; font-size: 10px; }
 }
+
+/* Brand partner showcase */
+.brand-showcase {
+  margin-top: 64px;
+  padding: 42px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #071d38 0%, #102f52 58%, #173d60 100%);
+  color: #fff;
+}
+.brand-showcase:before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -120px;
+  top: -210px;
+  border: 1px solid rgba(210, 173, 102, .28);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(210, 173, 102, .035), 0 0 0 70px rgba(210, 173, 102, .025);
+  pointer-events: none;
+}
+.brand-showcase-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+.brand-showcase-heading .section-number { color: var(--gold-light); }
+.brand-showcase-heading h2 {
+  margin-top: 9px;
+  color: #fff;
+  font-size: clamp(25px, 3vw, 38px);
+  letter-spacing: -.045em;
+}
+.brand-showcase-heading p {
+  margin-top: 8px;
+  color: rgba(255,255,255,.62);
+  font-size: 12px;
+}
+.brand-count {
+  color: var(--gold-light);
+  font: 500 38px/1 Georgia, serif;
+  white-space: nowrap;
+}
+.brand-count small {
+  display: block;
+  margin-top: 7px;
+  color: rgba(255,255,255,.55);
+  font: 800 8px/1 sans-serif;
+  letter-spacing: .2em;
+  text-align: right;
+}
+.brand-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.brand-logo-card {
+  min-height: 145px;
+  padding: 18px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 3px;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.brand-logo-card:hover {
+  transform: translateY(-5px);
+  background: #fff;
+  box-shadow: 0 16px 35px rgba(0,0,0,.2);
+}
+.brand-logo-frame {
+  width: 100%;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.brand-logo-frame img {
+  display: block;
+  max-width: 78%;
+  max-height: 58px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.brand-logo-frame span {
+  color: #111827;
+  font-size: clamp(17px, 2vw, 24px);
+  font-weight: 850;
+  letter-spacing: -.055em;
+  text-align: center;
+  line-height: 1;
+}
+.brand-hm .brand-logo-frame span { color: #e50010; font-size: 34px; letter-spacing: -.1em; }
+.brand-ck .brand-logo-frame span { letter-spacing: .08em; font-weight: 500; }
+.brand-dkny .brand-logo-frame span { letter-spacing: .04em; font-size: 29px; }
+.brand-gj .brand-logo-frame span { font-size: 38px; letter-spacing: -.08em; }
+.brand-champion .brand-logo-frame span { font-style: italic; }
+.brand-tommy .brand-logo-frame span { color: #00205b; }
+.brand-logo-card > small {
+  color: #9a7a43;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+@media (max-width: 700px) {
+  .brand-showcase { padding: 28px 18px; margin-top: 42px; }
+  .brand-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .brand-logo-card { min-height: 118px; padding: 12px 8px; }
+  .brand-logo-frame { min-height: 58px; }
+  .brand-showcase-heading { align-items: flex-start; }
+  .brand-count { font-size: 30px; }
+}
