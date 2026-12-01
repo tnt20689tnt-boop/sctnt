@@ -12,12 +12,19 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DoiNguRouteImport } from './routes/doi-ngu'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as GioiThieuRouteImport } from './routes/gioi-thieu'
+import { Route as HoatDongRouteImport } from './routes/hoat-dong'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LienHeRouteImport } from './routes/lien-he'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NangLucRouteImport } from './routes/nang-luc'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as SanPhamRouteImport } from './routes/san-pham'
+import { Route as TuyenDungRouteImport } from './routes/tuyen-dung'
 import { Route as AdminCustomersRouteImport } from './routes/admin_.customers'
 import { Route as AdminPlansRouteImport } from './routes/admin_.plans'
 import { Route as AdminSystemRouteImport } from './routes/admin_.system'
@@ -40,6 +47,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DoiNguRoute = DoiNguRouteImport.update({
+  id: '/doi-ngu',
+  path: '/doi-ngu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -50,14 +62,34 @@ const FeaturesRoute = FeaturesRouteImport.update({
   path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GioiThieuRoute = GioiThieuRouteImport.update({
+  id: '/gioi-thieu',
+  path: '/gioi-thieu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HoatDongRoute = HoatDongRouteImport.update({
+  id: '/hoat-dong',
+  path: '/hoat-dong',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LienHeRoute = LienHeRouteImport.update({
+  id: '/lien-he',
+  path: '/lien-he',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NangLucRoute = NangLucRouteImport.update({
+  id: '/nang-luc',
+  path: '/nang-luc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -68,6 +100,16 @@ const PricingRoute = PricingRouteImport.update({
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SanPhamRoute = SanPhamRouteImport.update({
+  id: '/san-pham',
+  path: '/san-pham',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TuyenDungRoute = TuyenDungRouteImport.update({
+  id: '/tuyen-dung',
+  path: '/tuyen-dung',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminCustomersRoute = AdminCustomersRouteImport.update({
@@ -105,12 +147,19 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
+  '/doi-ngu': typeof DoiNguRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/gioi-thieu': typeof GioiThieuRoute
+  '/hoat-dong': typeof HoatDongRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/lien-he': typeof LienHeRoute
   '/login': typeof LoginRoute
+  '/nang-luc': typeof NangLucRoute
   '/pricing': typeof PricingRoute
   '/register': typeof RegisterRoute
+  '/san-pham': typeof SanPhamRoute
+  '/tuyen-dung': typeof TuyenDungRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/system': typeof AdminSystemRoute
@@ -122,12 +171,19 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
+  '/doi-ngu': typeof DoiNguRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/gioi-thieu': typeof GioiThieuRoute
+  '/hoat-dong': typeof HoatDongRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/lien-he': typeof LienHeRoute
   '/login': typeof LoginRoute
+  '/nang-luc': typeof NangLucRoute
   '/pricing': typeof PricingRoute
   '/register': typeof RegisterRoute
+  '/san-pham': typeof SanPhamRoute
+  '/tuyen-dung': typeof TuyenDungRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/system': typeof AdminSystemRoute
@@ -140,12 +196,19 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
+  '/doi-ngu': typeof DoiNguRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/gioi-thieu': typeof GioiThieuRoute
+  '/hoat-dong': typeof HoatDongRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/lien-he': typeof LienHeRoute
   '/login': typeof LoginRoute
+  '/nang-luc': typeof NangLucRoute
   '/pricing': typeof PricingRoute
   '/register': typeof RegisterRoute
+  '/san-pham': typeof SanPhamRoute
+  '/tuyen-dung': typeof TuyenDungRoute
   '/admin_/customers': typeof AdminCustomersRoute
   '/admin_/plans': typeof AdminPlansRoute
   '/admin_/system': typeof AdminSystemRoute
@@ -159,12 +222,19 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/dashboard'
+    | '/doi-ngu'
     | '/faq'
     | '/features'
+    | '/gioi-thieu'
+    | '/hoat-dong'
     | '/how-it-works'
+    | '/lien-he'
     | '/login'
+    | '/nang-luc'
     | '/pricing'
     | '/register'
+    | '/san-pham'
+    | '/tuyen-dung'
     | '/admin/customers'
     | '/admin/plans'
     | '/admin/system'
@@ -176,12 +246,19 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/dashboard'
+    | '/doi-ngu'
     | '/faq'
     | '/features'
+    | '/gioi-thieu'
+    | '/hoat-dong'
     | '/how-it-works'
+    | '/lien-he'
     | '/login'
+    | '/nang-luc'
     | '/pricing'
     | '/register'
+    | '/san-pham'
+    | '/tuyen-dung'
     | '/admin/customers'
     | '/admin/plans'
     | '/admin/system'
@@ -193,12 +270,19 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/dashboard'
+    | '/doi-ngu'
     | '/faq'
     | '/features'
+    | '/gioi-thieu'
+    | '/hoat-dong'
     | '/how-it-works'
+    | '/lien-he'
     | '/login'
+    | '/nang-luc'
     | '/pricing'
     | '/register'
+    | '/san-pham'
+    | '/tuyen-dung'
     | '/admin_/customers'
     | '/admin_/plans'
     | '/admin_/system'
@@ -211,12 +295,19 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   DashboardRoute: typeof DashboardRoute
+  DoiNguRoute: typeof DoiNguRoute
   FaqRoute: typeof FaqRoute
   FeaturesRoute: typeof FeaturesRoute
+  GioiThieuRoute: typeof GioiThieuRoute
+  HoatDongRoute: typeof HoatDongRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  LienHeRoute: typeof LienHeRoute
   LoginRoute: typeof LoginRoute
+  NangLucRoute: typeof NangLucRoute
   PricingRoute: typeof PricingRoute
   RegisterRoute: typeof RegisterRoute
+  SanPhamRoute: typeof SanPhamRoute
+  TuyenDungRoute: typeof TuyenDungRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminPlansRoute: typeof AdminPlansRoute
   AdminSystemRoute: typeof AdminSystemRoute
@@ -248,6 +339,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/doi-ngu': {
+      id: '/doi-ngu'
+      path: '/doi-ngu'
+      fullPath: '/doi-ngu'
+      preLoaderRoute: typeof DoiNguRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -262,6 +360,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gioi-thieu': {
+      id: '/gioi-thieu'
+      path: '/gioi-thieu'
+      fullPath: '/gioi-thieu'
+      preLoaderRoute: typeof GioiThieuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoat-dong': {
+      id: '/hoat-dong'
+      path: '/hoat-dong'
+      fullPath: '/hoat-dong'
+      preLoaderRoute: typeof HoatDongRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-it-works': {
       id: '/how-it-works'
       path: '/how-it-works'
@@ -269,11 +381,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lien-he': {
+      id: '/lien-he'
+      path: '/lien-he'
+      fullPath: '/lien-he'
+      preLoaderRoute: typeof LienHeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nang-luc': {
+      id: '/nang-luc'
+      path: '/nang-luc'
+      fullPath: '/nang-luc'
+      preLoaderRoute: typeof NangLucRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -288,6 +414,20 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/san-pham': {
+      id: '/san-pham'
+      path: '/san-pham'
+      fullPath: '/san-pham'
+      preLoaderRoute: typeof SanPhamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tuyen-dung': {
+      id: '/tuyen-dung'
+      path: '/tuyen-dung'
+      fullPath: '/tuyen-dung'
+      preLoaderRoute: typeof TuyenDungRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin_/customers': {
@@ -339,12 +479,19 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   DashboardRoute: DashboardRoute,
+  DoiNguRoute: DoiNguRoute,
   FaqRoute: FaqRoute,
   FeaturesRoute: FeaturesRoute,
+  GioiThieuRoute: GioiThieuRoute,
+  HoatDongRoute: HoatDongRoute,
   HowItWorksRoute: HowItWorksRoute,
+  LienHeRoute: LienHeRoute,
   LoginRoute: LoginRoute,
+  NangLucRoute: NangLucRoute,
   PricingRoute: PricingRoute,
   RegisterRoute: RegisterRoute,
+  SanPhamRoute: SanPhamRoute,
+  TuyenDungRoute: TuyenDungRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminPlansRoute: AdminPlansRoute,
   AdminSystemRoute: AdminSystemRoute,

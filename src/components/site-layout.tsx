@@ -19,9 +19,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="/" onClick={() => setOpen(false)}>
-            <span className="brand-mark" aria-hidden="true">
-              TL
-            </span>
+            <img
+              className="brand-logo"
+              src="/images/brand/tlg-garment-solutions.jpg"
+              alt="TLG Garment Solutions"
+            />
             <span>
               <strong>THANH LUONG., JSC</strong>
               <small>GARMENT SOLUTION</small>
@@ -56,9 +58,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="container footer-grid">
           <div>
             <a className="brand footer-brand" href="/">
-              <span className="brand-mark" aria-hidden="true">
-                TL
-              </span>
+              <img
+                className="brand-logo"
+                src="/images/brand/tlg-garment-solutions.jpg"
+                alt="TLG Garment Solutions"
+              />
               <span>
                 <strong>THANH LUONG., JSC</strong>
                 <small>GARMENT SOLUTION</small>
