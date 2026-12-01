@@ -23,7 +23,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               TL
             </span>
             <span>
-              <strong>THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY</strong>
+              <strong>THANH LUONG., JSC</strong>
               <small>GARMENT SOLUTION</small>
             </span>
           </a>
@@ -60,12 +60,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 TL
               </span>
               <span>
-                <strong>THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY</strong>
+                <strong>THANH LUONG., JSC</strong>
                 <small>GARMENT SOLUTION</small>
               </span>
             </a>
             <p className="footer-copy">
-              THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY · Nhà máy sản xuất hàng may mặc tại Phú Thọ.
+              THANH LUONG., JSC · Nhà máy sản xuất hàng may mặc tại Phú Thọ.
             </p>
           </div>
           <div className="footer-contact">
