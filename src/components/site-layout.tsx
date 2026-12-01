@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 
 const navItems = [
@@ -13,6 +13,7 @@ const navItems = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const originalText = useRef(new WeakMap<Text, string>());
   const [language, setLanguage] = useState<"vi" | "en">(() => {
     if (typeof window === "undefined") return "vi";
     return window.localStorage.getItem("tlg-language") === "en" ? "en" : "vi";
@@ -123,7 +124,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       "CAREER OPPORTUNITIES": "CAREER OPPORTUNITIES",
     };
 
-    const originals = new WeakMap<Text, string>();
+    const originals = originalText.current;
     const translateNode = (node: Text) => {
       if (!originals.has(node)) originals.set(node, node.data);
       const original = originals.get(node) ?? node.data;
