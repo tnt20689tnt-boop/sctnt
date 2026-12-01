@@ -38,16 +38,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           >
             {open ? <X /> : <Menu />}
           </button>
-          <nav id="primary-navigation" className={`nav ${open ? "mobile-open" : ""}`} aria-label="Điều hướng chính">
+          <nav
+            id="primary-navigation"
+            className={`nav ${open ? "mobile-open" : ""}`}
+            aria-label="Điều hướng chính"
+          >
             {navItems.map(([label, path]) => (
               <a key={path} href={path} onClick={() => setOpen(false)}>
                 {label}
               </a>
             ))}
-            <a
-              className="nav-cta"
-              href="/tuyen-dung"
-            >
+            <a className="nav-cta" href="/tuyen-dung">
               Tuyển dụng <ArrowUpRight size={15} />
             </a>
           </nav>
