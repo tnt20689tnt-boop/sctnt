@@ -97,9 +97,29 @@ export function CapabilityPage() {
 
 export function ProductsPage() {
   const products = [["Pullover","page-42.jpg"],["Hoodies & Hoody Jackets","page-43.jpg"],["Polo & T-shirt","page-44.jpg"],["Outdoors","page-45.jpg"],["Jogger & Pant","page-55.jpg"],["Activewear","page-58.jpg"]];
-  const brands = ["Karl Lagerfeld","H&M","Michael Kors","Calvin Klein","GJ","DKNY","Champion","Tommy Jeans","Tommy Hilfiger"];
+  const brands = [
+    { name: "Karl Lagerfeld", logo: "https://cdn.simpleicons.org/karllagerfeld/111111", style: "karl" },
+    { name: "H&M", logo: "https://cdn.simpleicons.org/hm/E50010", style: "hm" },
+    { name: "Michael Kors", logo: "https://cdn.simpleicons.org/michaelkors/111111", style: "michael" },
+    { name: "Calvin Klein", logo: "https://cdn.simpleicons.org/calvinklein/111111", style: "ck" },
+    { name: "GJ", logo: "", style: "gj" },
+    { name: "DKNY", logo: "https://cdn.simpleicons.org/dkny/111111", style: "dkny" },
+    { name: "Champion", logo: "https://cdn.simpleicons.org/champion/111111", style: "champion" },
+    { name: "Tommy Jeans", logo: "https://cdn.simpleicons.org/tommyjeans/00205B", style: "tommy" },
+    { name: "Tommy Hilfiger", logo: "https://cdn.simpleicons.org/tommyhilfiger/00205B", style: "tommy" },
+  ];
   return <main><PageHero number="03 / SẢN PHẨM" title="Danh mục sản phẩm" lead="Các dòng hàng may mặc được giới thiệu trong hồ sơ năng lực doanh nghiệp." />
-    <PageSection><div className="section-heading"><div><span className="section-number">PRODUCT PORTFOLIO</span><h2>Những dòng hàng chủ lực</h2></div><p>Hình ảnh tham khảo từ Company Profile 2026.</p></div><div className="product-grid">{products.map(([name,img])=><article className="product-card" key={name}><img src={"/images/profile/"+img} alt={name}/><div><span>PRODUCT CATEGORY</span><h3>{name}</h3></div></article>)}</div><div className="brand-strip"><span className="brand-strip-label">MAIN BRANDS IN PROFILE</span>{brands.map(b=><span key={b}>{b}</span>)}</div></PageSection></main>;
+    <PageSection>
+      <div className="section-heading"><div><span className="section-number">PRODUCT PORTFOLIO</span><h2>Những dòng hàng chủ lực</h2></div><p>Hình ảnh tham khảo từ Company Profile 2026.</p></div>
+      <div className="product-grid">{products.map(([name,img])=><article className="product-card" key={name}><img src={"/images/profile/"+img} alt={name}/><div><span>PRODUCT CATEGORY</span><h3>{name}</h3></div></article>)}</div>
+      <section className="brand-showcase" aria-labelledby="brand-showcase-title">
+        <div className="brand-showcase-heading"><div><span className="section-number">OUR BRAND PARTNERS</span><h2 id="brand-showcase-title">Những nhãn hàng đồng hành</h2><p>Các thương hiệu được giới thiệu trong Company Profile 2026.</p></div><span className="brand-count">09 <small>BRANDS</small></span></div>
+        <div className="brand-showcase-grid">{brands.map((brand) => <article className={"brand-logo-card brand-" + brand.style} key={brand.name}>
+          <div className="brand-logo-frame">{brand.logo ? <img src={brand.logo} alt={brand.name + " logo"} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : null}<span>{brand.name}</span></div>
+          <small>APPAREL BRAND</small>
+        </article>)}</div>
+      </section>
+    </PageSection></main>;
 }
 
 export function TeamPage() {
