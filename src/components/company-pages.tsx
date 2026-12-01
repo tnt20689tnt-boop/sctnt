@@ -5,7 +5,7 @@ function PageHero({ number, title, lead }: { number: string; title: string; lead
   return (
     <section className="page-heading">
       <div className="container">
-        <span className="overline">MAY THANH LƯƠNG · {number}</span>
+        <span className="overline">THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY · {number}</span>
         <h1>{title}</h1>
         <p>{lead}</p>
       </div>
@@ -18,8 +18,8 @@ function PageSection({ children }: { children: ReactNode }) {
 }
 
 export function AboutPage() {
-  return <main><PageHero number="01 / GIỚI THIỆU" title="Một tập thể trẻ. Một chuẩn mực chung." lead="Tìm hiểu về Thanh Luong Garment JSC., định hướng hoạt động và hành trình phát triển của nhà máy." />
-    <PageSection><div className="departments-layout"><div><span className="section-number">VỀ CHÚNG TÔI</span><h2>May nên những giá trị bền lâu.</h2><p className="large-copy">THANH LUONG GARMENT JSC. được thành lập ngày 02/01/2021, hoạt động trong lĩnh vực sản xuất hàng may mặc. Nhà máy đặt tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ.</p><p>Với đội ngũ nhân sự và các bộ phận chuyên môn phối hợp xuyên suốt, công ty hướng đến quy trình sản xuất kỷ luật, chất lượng ổn định và hợp tác dài hạn.</p></div><img className="about-feature-image" src="/images/profile/page-14.jpg" alt="Nhà máy may Thanh Lương" /></div>
+  return <main><PageHero number="01 / GIỚI THIỆU" title="Một tập thể trẻ. Một chuẩn mực chung." lead="Tìm hiểu về THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY, định hướng hoạt động và hành trình phát triển của nhà máy." />
+    <PageSection><div className="departments-layout"><div><span className="section-number">VỀ CHÚNG TÔI</span><h2>May nên những giá trị bền lâu.</h2><p className="large-copy">THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY được thành lập ngày 02/01/2021, hoạt động trong lĩnh vực sản xuất hàng may mặc. Nhà máy đặt tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ.</p><p>Với đội ngũ nhân sự và các bộ phận chuyên môn phối hợp xuyên suốt, công ty hướng đến quy trình sản xuất kỷ luật, chất lượng ổn định và hợp tác dài hạn.</p></div><img className="about-feature-image" src="/images/profile/page-14.jpg" alt="Nhà máy THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY" /></div>
     <div className="metric-grid"><div><strong>2021</strong><span>Năm thành lập</span></div><div><strong>650</strong><span>Nhân sự theo profile 2026</span></div><div><strong>15</strong><span>Chuyền may</span></div><div><strong>21.000 m²</strong><span>Tổng diện tích</span></div></div></PageSection></main>;
 }
 
@@ -51,5 +51,5 @@ export function CareersPage() {
 }
 
 export function ContactPage() {
- return <main><PageHero number="07 / KẾT NỐI" title="Liên hệ với chúng tôi" lead="Kết nối với May Thanh Lương để trao đổi về hợp tác, sản xuất và cơ hội nghề nghiệp."/><PageSection><div className="contact-layout"><div><span className="section-number">CONTACT</span><h2>Cùng nói về điều bạn cần.</h2><p className="contact-source">Thông tin liên hệ theo hồ sơ doanh nghiệp và kênh Facebook công ty.</p></div><div className="contact-cards"><a href="https://www.google.com/maps/search/?api=1&query=Xuan+Duong+Hamlet+Cao+Duong+Commune+Phu+Tho+Vietnam" target="_blank" rel="noreferrer"><MapPin/><span><small>ĐỊA CHỈ NHÀ MÁY</small><strong>Xuân Dương, xã Cao Dương, tỉnh Phú Thọ</strong></span><ArrowUpRight size={17}/></a><a href="tel:+84852259777"><Phone/><span><small>ĐIỆN THOẠI</small><strong>+84 85 225 9777</strong></span><ArrowUpRight size={17}/></a><a href="mailto:hr@thanhluong.vn"><Mail/><span><small>EMAIL CÔNG TY</small><strong>hr@thanhluong.vn</strong></span><ArrowUpRight size={17}/></a></div></div></PageSection></main>;
+ return <main><PageHero number="07 / KẾT NỐI" title="Liên hệ với chúng tôi" lead="Kết nối với THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY để trao đổi về hợp tác, sản xuất và cơ hội nghề nghiệp."/><PageSection><div className="contact-layout"><div><span className="section-number">CONTACT</span><h2>Cùng nói về điều bạn cần.</h2><p className="contact-source">Thông tin liên hệ theo hồ sơ doanh nghiệp và kênh Facebook công ty.</p></div><div className="contact-cards"><a href="https://www.google.com/maps/search/?api=1&query=Xuan+Duong+Hamlet+Cao+Duong+Commune+Phu+Tho+Vietnam" target="_blank" rel="noreferrer"><MapPin/><span><small>ĐỊA CHỈ NHÀ MÁY</small><strong>Xuân Dương, xã Cao Dương, tỉnh Phú Thọ</strong></span><ArrowUpRight size={17}/></a><a href="tel:+84852259777"><Phone/><span><small>ĐIỆN THOẠI</small><strong>+84 85 225 9777</strong></span><ArrowUpRight size={17}/></a><a href="mailto:hr@thanhluong.vn"><Mail/><span><small>EMAIL CÔNG TY</small><strong>hr@thanhluong.vn</strong></span><ArrowUpRight size={17}/></a></div></div></PageSection></main>;
 }
