@@ -18,7 +18,7 @@ import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY | THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY",
+      "THANH LUONG., JSC | Garment Manufacturing in Vietnam",
       "Hồ sơ năng lực nhà máy may mặc Thanh Lương: 15 chuyền, 650 nhân sự và năng lực 10–12 triệu sản phẩm mỗi năm theo profile 2026.",
     ),
   component: Home,
@@ -81,7 +81,7 @@ function Home() {
         <div className="container hero-layout">
           <div className="hero-copy">
             <p className="eyebrow">
-              <span className="eyebrow-dot" /> THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY · PHÚ THỌ
+              <span className="eyebrow-dot" /> THANH LUONG., JSC · PHÚ THỌ
             </p>
             <h1>
               May nên những
@@ -405,7 +405,7 @@ function Home() {
       </section>
       <div className="site-credit">
         <div className="container">
-          <span>THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY</span>
+          <span>THANH LUONG., JSC</span>
           <span>Website giới thiệu doanh nghiệp · Profile 2026</span>
         </div>
       </div>
