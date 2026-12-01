@@ -1621,6 +1621,14 @@ html {
 .team-department-image img { display:block; width:100%; height:100%; object-fit:contain; transition:transform .55s ease; }
 .team-department-card:hover .team-department-image img { transform:scale(1.04); }
 .team-department-image > span { position:absolute; top:12px; left:12px; display:grid; place-items:center; width:34px; height:34px; color:#fff; background:rgba(7,34,61,.88); font:700 12px Georgia,serif; }
+
+.team-department-slideshow { background:#f4f5f6; }
+.team-department-slideshow img { object-fit:contain; }
+.team-card-controls { position:absolute; right:12px; bottom:12px; display:flex; gap:6px; z-index:2; }
+.team-card-controls button { display:grid; place-items:center; width:30px; height:30px; padding:0; border:1px solid rgba(255,255,255,.55); border-radius:50%; color:#fff; background:rgba(7,34,61,.82); cursor:pointer; }
+.team-card-controls button:hover { background:#a77d36; }
+.team-card-counter { position:absolute; right:12px; top:12px; padding:5px 8px; color:#fff; background:rgba(7,34,61,.78); font-size:10px; letter-spacing:.08em; }
+.team-slide-caption { display:block; margin-top:9px; color:var(--muted); font-size:10px; }
 .team-department-copy { min-height:128px; padding:16px 16px 18px; }
 .team-department-copy > span { color:#a77d36; font-size:9px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
 .team-department-copy h3 { margin-top:7px; color:var(--navy); font-size:17px; line-height:1.2; }
