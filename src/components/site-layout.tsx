@@ -195,7 +195,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           >
             {navItems.map(([label, english, path]) => (
               <a key={path} href={path} onClick={() => setOpen(false)}>
-                {label}
+                {language === "en" ? english : label}
               </a>
             ))}
             <a className="nav-cta" href="/tuyen-dung">
