@@ -61,6 +61,24 @@ export function AboutPage() {
       <div className="metric-grid"><div><strong>2021</strong><span>Năm thành lập</span></div><div><strong>650</strong><span>Nhân sự theo profile 2026</span></div><div><strong>15</strong><span>Chuyền sản xuất</span></div><div><strong>21.000 m²</strong><span>Tổng diện tích nhà máy</span></div></div>
     </PageSection>
     <PageSection>
+      <div className="company-video-section">
+        <div className="section-heading">
+          <div><span className="section-number">COMPANY INTRODUCTION</span><h2>Video giới thiệu Thanh Lương</h2></div>
+          <p>Khám phá doanh nghiệp qua video giới thiệu.</p>
+        </div>
+        <div className="company-video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/_Lv5M3P_ry8"
+            title="Video giới thiệu Công ty Cổ phần XNK May Thanh Lương"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </PageSection>
+    <PageSection>
       <div className="factory-layout">
         <div className="factory-layout-copy"><span className="section-number">FACTORY MASTER PLAN</span><h2>Tổng quan vị trí nhà máy</h2><p>Phối cảnh tổng thể nhà máy được giới thiệu trong Company Profile 2026. Khuôn viên nhà máy có tổng diện tích 21.000 m², trong đó diện tích sản xuất là 13.000 m².</p><div className="factory-facts"><span><b>21.000 m²</b>Tổng diện tích</span><span><b>13.000 m²</b>Diện tích sản xuất</span></div></div>
         <div className="factory-map-panel"><iframe title="Bản đồ vị trí nhà máy May Thanh Lương" src="https://www.google.com/maps?q=C%C3%B4ng%20ty%20CP%20XNK%20May%20Thanh%20L%C6%B0%C6%A1ng%2C%20JMMG%2BJ57%2C%20Xu%C3%A2n%20D%C6%B0%C6%A1ng%2C%20Cao%20D%C6%B0%C6%A1ng%2C%20Ph%C3%BA%20Th%E1%BB%8D%2C%20Vi%E1%BB%87t%20Nam&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><a href="https://www.google.com/maps/dir/?api=1&destination=20.6340064%2C105.6744518" target="_blank" rel="noreferrer">Mở Google Maps và chỉ đường <ArrowUpRight size={16}/></a></div>
