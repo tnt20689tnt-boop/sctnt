@@ -83,9 +83,30 @@ export function ProductsPage() {
 }
 
 export function TeamPage() {
- const departments = ["Costing","Materials Sourcing","Merchandising","Import-Export","Technical","Production Supervisor","QA / QC","Compliance & Admin","Accounting","Canteen, Doctor & Security"];
+ const departments = [
+  { name: "Sourcing Materials", vi: "Thu mua & cung ứng nguyên phụ liệu", image: "page-37.jpg", detail: "Kết nối nhà cung cấp, tìm kiếm và phát triển nguồn nguyên phụ liệu." },
+  { name: "Costing", vi: "Phòng tính giá", image: "page-38.jpg", detail: "Phân tích định mức và xây dựng báo giá cho từng đơn hàng." },
+  { name: "Merchandising", vi: "Phòng quản lý đơn hàng", image: "page-39.jpg", detail: "Theo dõi tiến độ đơn hàng và phối hợp giữa khách hàng với nhà máy." },
+  { name: "Import – Export", vi: "Xuất nhập khẩu", image: "page-19.jpg", detail: "Phối hợp chứng từ, kho vận và luồng hàng xuất nhập khẩu." },
+  { name: "Technical", vi: "Phòng kỹ thuật", image: "page-32.jpg", detail: "Theo dõi tài liệu kỹ thuật, mẫu và hướng dẫn sản xuất." },
+  { name: "Production Supervisor", vi: "Quản lý sản xuất", image: "page-24.jpg", detail: "Điều phối chuyền may, nhân lực và tiến độ sản xuất." },
+  { name: "QA / QC", vi: "Đảm bảo & kiểm soát chất lượng", image: "page-29.jpg", detail: "Kiểm tra chất lượng xuyên suốt các công đoạn sản xuất." },
+  { name: "Compliance & Admin", vi: "Tuân thủ & hành chính", image: "page-40.jpg", detail: "Hỗ trợ vận hành, hồ sơ và các hoạt động tuân thủ." },
+  { name: "Accounting", vi: "Kế toán", image: "page-16.jpg", detail: "Theo dõi nghiệp vụ kế toán và phối hợp quản lý tài chính." },
+  { name: "Canteen, Doctor & Security", vi: "Nhà ăn, y tế & bảo vệ", image: "page-25.jpg", detail: "Chăm lo bữa ăn, hỗ trợ y tế và an ninh trong nhà máy." },
+ ];
  const qa = ["Fabric & ACC Inspection","Cutting Panel QC","Printing / Embroidery QC","Inline & Endline QC","Packing & Finishing QC","Pre-final, Sample & Lab QA"];
- return <main><PageHero number="04 / CON NGƯỜI" title="Đội ngũ & phòng ban" lead="Các bộ phận chuyên môn phối hợp trong toàn bộ chuỗi vận hành sản xuất."/><PageSection><div className="departments-layout"><div className="department-intro"><Users size={32}/><h3>Mỗi vị trí tạo nên một đường may hoàn chỉnh.</h3><p>Từ sourcing, kỹ thuật và sản xuất đến compliance, hành chính và chất lượng — các bộ phận phối hợp trong một chuỗi vận hành thống nhất.</p></div><div className="department-list">{departments.map((d,i)=><div key={d}><span>{String(i+1).padStart(2,"0")}</span>{d}</div>)}</div></div><div className="qa-panel"><div><ShieldCheck size={28}/><span>QA / QC FLOW</span></div><p>Kiểm soát xuyên suốt từ nguyên phụ liệu đến thành phẩm</p><div className="qa-steps">{qa.map((s,i)=><div key={s}><b>{String(i+1).padStart(2,"0")}</b>{s}</div>)}</div></div></PageSection></main>;
+ return <main>
+  <PageHero number="04 / CON NGƯỜI" title="Đội ngũ & phòng ban" lead="Mỗi bộ phận là một mắt xích quan trọng trong hành trình tạo nên sản phẩm may mặc chất lượng."/>
+  <PageSection>
+   <div className="team-departments-heading"><div><span className="section-number">OUR DEPARTMENTS</span><h2>Những con người tạo nên năng lực Thanh Lương.</h2></div><p>Khám phá các bộ phận chuyên môn và hình ảnh hoạt động được giới thiệu trong Company Profile 2026.</p></div>
+   <div className="team-department-grid">{departments.map((d,i)=><article className="team-department-card" key={d.name}>
+    <div className="team-department-image"><img src={"/images/profile/"+d.image} alt={d.vi}/><span>{String(i+1).padStart(2,"0")}</span></div>
+    <div className="team-department-copy"><span>{d.name}</span><h3>{d.vi}</h3><p>{d.detail}</p></div>
+   </article>)}</div>
+   <div className="qa-panel"><div><ShieldCheck size={28}/><span>QUALITY ASSURANCE / QUALITY CONTROL</span></div><p>Quy trình kiểm soát chất lượng theo các công đoạn trong hồ sơ năng lực.</p><div className="qa-steps">{qa.map((s,i)=><div key={s}><b>{String(i+1).padStart(2,"0")}</b>{s}</div>)}</div></div>
+  </PageSection>
+ </main>;
 }
 
 export function ActivitiesPage() {
