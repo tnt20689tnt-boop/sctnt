@@ -61,7 +61,7 @@ export function AboutPage() {
     <PageSection>
       <div className="factory-layout">
         <div className="factory-layout-copy"><span className="section-number">FACTORY MASTER PLAN</span><h2>Tổng quan vị trí nhà máy</h2><p>Phối cảnh tổng thể nhà máy được giới thiệu trong Company Profile 2026. Khuôn viên nhà máy có tổng diện tích 21.000 m², trong đó diện tích sản xuất là 13.000 m².</p><div className="factory-facts"><span><b>21.000 m²</b>Tổng diện tích</span><span><b>13.000 m²</b>Diện tích sản xuất</span></div></div>
-        <div className="factory-map-panel"><iframe title="Bản đồ vị trí nhà máy May Thanh Lương" src="https://www.google.com/maps?q=Xuan%20Duong%20Hamlet%2C%20Cao%20Duong%20Commune%2C%20Phu%20Tho%2C%20Vietnam&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><a href="https://www.google.com/maps/dir/?api=1&destination=Xuan+Duong+Hamlet%2C+Cao+Duong+Commune%2C+Phu+Tho%2C+Vietnam" target="_blank" rel="noreferrer">Mở Google Maps và chỉ đường <ArrowUpRight size={16}/></a></div>
+        <div className="factory-map-panel"><iframe title="Bản đồ vị trí nhà máy May Thanh Lương" src="https://www.google.com/maps?q=Xuan%20Duong%20Hamlet%2C%20Cao%20Duong%20Commune%2C%20Phu%20Tho%2C%20Vietnam&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><a href="https://www.google.com/maps/dir/?api=1&destination=Xuan+Duong+Hamlet%2C+Cao+Duong+Commune%2C+Phu+Tho+Vietnam" target="_blank" rel="noreferrer">Mở Google Maps và chỉ đường <ArrowUpRight size={16}/></a></div>
       </div>
       <div className="distance-grid"><div><span className="section-number">KẾT NỐI GIAO THÔNG</span><strong>Sân bay Nội Bài</strong><p>Khoảng 80 km · khoảng 2 giờ đi ô tô theo Company Profile 2026</p></div><div><span className="section-number">KẾT NỐI GIAO THÔNG</span><strong>Cảng Hải Phòng</strong><p>Khoảng 166 km · khoảng 2 giờ 50 phút đi ô tô theo Company Profile 2026</p></div></div>
     </PageSection>
@@ -82,7 +82,6 @@ export function ProductsPage() {
     <PageSection><div className="section-heading"><div><span className="section-number">PRODUCT PORTFOLIO</span><h2>Những dòng hàng chủ lực</h2></div><p>Hình ảnh tham khảo từ Company Profile 2026.</p></div><div className="product-grid">{products.map(([name,img])=><article className="product-card" key={name}><img src={"/images/profile/"+img} alt={name}/><div><span>PRODUCT CATEGORY</span><h3>{name}</h3></div></article>)}</div><div className="brand-strip"><span className="brand-strip-label">MAIN BRANDS IN PROFILE</span>{brands.map(b=><span key={b}>{b}</span>)}</div></PageSection></main>;
 }
 
-
 export function TeamPage() {
  const slides = [
   { src: "/images/profile/page-15.jpg", title: "Technical Room – trang 15" },
@@ -101,13 +100,12 @@ export function TeamPage() {
    <div className="team-department-grid">
     <article className="team-department-card">
      <div className="team-department-image team-department-slideshow" style={{height:"auto",overflow:"hidden"}}>
-      <img key={slide.src} src={slide.src} alt={slide.title} loading="eager" style={{display:"block",width:"100%",height:"auto",objectFit:"contain"}}/>
+      <img key={slide.src} src={slide.src} alt={slide.title} loading="eager" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/profile/page-16.jpg"; }} style={{display:"block",width:"100%",height:"auto",objectFit:"contain"}}/>
      </div>
      <div className="team-department-copy">
       <span>TECHNICAL ROOM</span>
       <h3>Technical Room</h3>
       <p>Phụ trách kỹ thuật, giác sơ đồ và hỗ trợ quy trình sản xuất may mặc.</p>
-      <small className="team-slide-caption">{slide.title} · Tự động chuyển sau 2 giây</small>
      </div>
     </article>
    </div>
