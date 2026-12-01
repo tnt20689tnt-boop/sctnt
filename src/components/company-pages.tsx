@@ -85,17 +85,14 @@ export function ProductsPage() {
 
 export function TeamPage() {
  const slides = [
-  { src: "/images/profile/page-15.jpg", title: "Hình ảnh phòng kỹ thuật – trang 15" },
-  { src: "/images/profile/page-16.jpg", title: "Hình ảnh phòng kỹ thuật – trang 16" },
+  { src: "/images/profile/page-15.jpg", title: "Technical Room – trang 15" },
+  { src: "/images/profile/page-16.jpg", title: "Technical Room – trang 16" },
  ];
  const [active, setActive] = useState(0);
- const [playing, setPlaying] = useState(true);
  useEffect(() => {
-  if (!playing) return;
   const timer = window.setInterval(() => setActive(v => (v + 1) % slides.length), 2000);
   return () => window.clearInterval(timer);
- }, [playing, slides.length]);
- const step = (n: number) => setActive(v => (v + n + slides.length) % slides.length);
+ }, [slides.length]);
  const slide = slides[active];
  return <main>
   <PageHero number="04 / CON NGƯỜI" title="Đội ngũ & phòng ban" lead="Khám phá từng bộ phận chuyên môn qua hình ảnh thực tế trong Company Profile 2026."/>
@@ -103,21 +100,14 @@ export function TeamPage() {
    <div className="team-departments-heading"><div><span className="section-number">OUR DEPARTMENTS · 01</span><h2>OUR DEPARTMENTS</h2></div><p>Mỗi phòng ban được trình bày bằng hình ảnh thực tế, theo bố cục gọn gàng và đồng nhất.</p></div>
    <div className="team-department-grid">
     <article className="team-department-card">
-     <div className="team-department-image team-department-slideshow">
-      <span>01</span>
-      <img key={slide.src} src={slide.src} alt={slide.title} loading="lazy"/>
-      <div className="team-card-controls">
-       <button type="button" aria-label="Ảnh trước" onClick={()=>step(-1)}><ChevronLeft size={15}/></button>
-       <button type="button" aria-label={playing?"Tạm dừng trình chiếu":"Tiếp tục trình chiếu"} onClick={()=>setPlaying(v=>!v)}>{playing?<Pause size={14}/>:<Play size={14}/>}</button>
-       <button type="button" aria-label="Ảnh tiếp theo" onClick={()=>step(1)}><ChevronRight size={15}/></button>
-      </div>
-      <div className="team-card-counter">{String(active+1).padStart(2,"0")} / 02</div>
+     <div className="team-department-image team-department-slideshow" style={{height:"auto",overflow:"hidden"}}>
+      <img key={slide.src} src={slide.src} alt={slide.title} loading="eager" style={{display:"block",width:"100%",height:"auto",objectFit:"contain"}}/>
      </div>
      <div className="team-department-copy">
       <span>TECHNICAL ROOM</span>
       <h3>Technical Room</h3>
       <p>Phụ trách kỹ thuật, giác sơ đồ và hỗ trợ quy trình sản xuất may mặc.</p>
-      <small className="team-slide-caption">{slide.title} · Tự động chuyển ảnh mỗi 2 giây</small>
+      <small className="team-slide-caption">{slide.title} · Tự động chuyển sau 2 giây</small>
      </div>
     </article>
    </div>
