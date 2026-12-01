@@ -26,7 +26,7 @@ function OverviewCarousel() {
   const [playing, setPlaying] = useState(true);
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => setActive((value) => (value + 1) % slides.length), 5500);
+    const timer = window.setInterval(() => setActive((value) => (value + 1) % slides.length), 2200);
     return () => window.clearInterval(timer);
   }, [playing, slides.length]);
   const slide = slides[active];
