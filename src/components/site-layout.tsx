@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 
 const navItems = [
@@ -13,9 +13,27 @@ const navItems = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [language, setLanguage] = useState<"vi" | "en">(() => {
+    if (typeof window === "undefined") return "vi";
+    return window.localStorage.getItem("tlg-language") === "en" ? "en" : "vi";
+  });
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    window.localStorage.setItem("tlg-language", language);
+  }, [language]);
 
   return (
     <>
+      <div className="language-bar" aria-label="Chọn ngôn ngữ">
+        <div className="container language-bar-inner">
+          <div className="language-switch" role="group" aria-label="Language selection">
+            <button type="button" className={language === "vi" ? "active" : ""} aria-pressed={language === "vi"} onClick={() => setLanguage("vi")}><span aria-hidden="true">🇻🇳</span> Tiếng Việt</button>
+            <span className="language-divider" aria-hidden="true">|</span>
+            <button type="button" className={language === "en" ? "active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}><span aria-hidden="true">🇺🇸</span> English</button>
+          </div>
+        </div>
+      </div>
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="/" onClick={() => setOpen(false)}>
