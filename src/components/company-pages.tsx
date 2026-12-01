@@ -1,5 +1,6 @@
 import { ArrowUpRight, ShieldCheck, Users, Mail, Phone, MapPin, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { OurDepartmentsSection } from "@/components/our-departments";
 
 function PageHero({ number, title, lead }: { number: string; title: string; lead: string }) {
   return (
@@ -29,7 +30,8 @@ function OverviewCarousel() {
     const timer = window.setInterval(() => setActive((value) => (value + 1) % slides.length), 2200);
     return () => window.clearInterval(timer);
   }, [playing, slides.length]);
-  const slide = slides[active];
+  const slide = slides[active] ?? slides[0];
+  if (!slide) return null;
   return <section className="overview-section">
     <div className="overview-heading"><div><span className="section-number">FACTORY OVERVIEW</span><h2>Nhịp sống bên trong nhà máy</h2></div><span className="overview-counter">0{active + 1} / 0{slides.length}</span></div>
     <div className="overview-carousel">
@@ -83,32 +85,10 @@ export function ProductsPage() {
 }
 
 export function TeamPage() {
- const slides = [
-  { src: "/images/profile/page-15.jpg", title: "Technical Room – trang 15" },
-  { src: "/images/profile/page-16.jpg", title: "Technical Room – trang 16" },
- ];
- const [active, setActive] = useState(0);
- useEffect(() => {
-  const timer = window.setInterval(() => setActive(v => (v + 1) % slides.length), 2000);
-  return () => window.clearInterval(timer);
- }, [slides.length]);
- const slide = slides[active];
  return <main>
   <PageHero number="04 / CON NGƯỜI" title="Đội ngũ & phòng ban" lead="Khám phá từng bộ phận chuyên môn qua hình ảnh thực tế trong Company Profile 2026."/>
   <PageSection>
-   <div className="team-departments-heading"><div><span className="section-number">OUR DEPARTMENTS · 01</span><h2>OUR DEPARTMENTS</h2></div><p>Mỗi phòng ban được trình bày bằng hình ảnh thực tế, theo bố cục gọn gàng và đồng nhất.</p></div>
-   <div className="team-department-grid">
-    <article className="team-department-card">
-     <div className="team-department-image team-department-slideshow" style={{height:"auto",overflow:"hidden"}}>
-      <img key={slide.src} src={slide.src} alt={slide.title} loading="eager" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/profile/page-16.jpg"; }} style={{display:"block",width:"100%",height:"auto",objectFit:"contain"}}/>
-     </div>
-     <div className="team-department-copy">
-      <span>TECHNICAL ROOM</span>
-      <h3>Technical Room</h3>
-      <p>Phụ trách kỹ thuật, giác sơ đồ và hỗ trợ quy trình sản xuất may mặc.</p>
-     </div>
-    </article>
-   </div>
+   <OurDepartmentsSection />
   </PageSection>
  </main>;
 }
