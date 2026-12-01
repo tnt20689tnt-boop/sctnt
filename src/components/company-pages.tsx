@@ -97,13 +97,26 @@ export function TeamPage() {
  return <main>
   <PageHero number="04 / CON NGƯỜI" title="Đội ngũ & phòng ban" lead="Khám phá từng bộ phận chuyên môn qua hình ảnh thực tế trong Company Profile 2026."/>
   <PageSection>
-   <div className="team-departments-heading"><div><span className="section-number">OUR DEPARTMENTS · 01</span><h2>TECHNICAL ROOM</h2></div><p>7 hình ảnh thực tế trích từ trang 15–16 của Company Profile 2026.</p></div>
-   <section style={{background:"#101b2c",borderRadius:24,overflow:"hidden",color:"#fff",padding:20}}>
-    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:12,letterSpacing:2,color:"#d5b77b"}}>TECHNICAL ROOM · THANH LUONG., JSC</span><span style={{fontSize:13,color:"#d8dee8"}}>{String(active+1).padStart(2,"0")} / 07</span></div>
-    <div role="img" aria-label={slides[active]} style={{width:"100%",aspectRatio:"16 / 9",backgroundImage:"url("+strip+")",backgroundSize:"700% 100%",backgroundPosition:(active*100/6)+"% center",backgroundRepeat:"no-repeat",borderRadius:16}}/>
-    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",padding:"16px 2px 4px"}}><div><div style={{fontSize:18,fontWeight:700}}>{slides[active]}</div><div style={{fontSize:12,color:"#b8c3d3",marginTop:4}}>Ảnh {active+1} · Tự động chuyển sau 2 giây</div></div><div style={{display:"flex",gap:8}}><button type="button" aria-label="Ảnh trước" onClick={()=>step(-1)} style={{border:"1px solid #64748b",background:"transparent",color:"white",borderRadius:999,width:42,height:42,cursor:"pointer"}}><ChevronLeft size={19}/></button><button type="button" onClick={()=>setPlaying(v=>!v)} style={{border:"1px solid #64748b",background:"#d5b77b",color:"#101b2c",borderRadius:999,width:42,height:42,cursor:"pointer"}}>{playing?<Pause size={18}/>:<Play size={18}/>}</button><button type="button" aria-label="Ảnh tiếp theo" onClick={()=>step(1)} style={{border:"1px solid #64748b",background:"transparent",color:"white",borderRadius:999,width:42,height:42,cursor:"pointer"}}><ChevronRight size={19}/></button></div></div>
-    <div style={{display:"flex",gap:7,marginTop:12}}>{slides.map((s,i)=><button key={s} type="button" aria-label={"Chọn ảnh "+(i+1)} onClick={()=>setActive(i)} style={{height:5,flex:1,border:0,borderRadius:8,background:i===active?"#d5b77b":"#46556b",cursor:"pointer"}}/>)}</div>
-   </section>
+   <div className="team-departments-heading"><div><span className="section-number">OUR DEPARTMENTS · 01</span><h2>OUR DEPARTMENTS</h2></div><p>Mỗi phòng ban được trình bày bằng hình ảnh thực tế, theo bố cục gọn gàng và đồng nhất.</p></div>
+   <div className="team-department-grid">
+    <article className="team-department-card">
+     <div className="team-department-image" style={{backgroundImage:"url("+strip+")",backgroundSize:"700% 100%",backgroundPosition:(active*100/6)+"% center"}}>
+      <span>01</span>
+      <div className="team-card-controls">
+       <button type="button" aria-label="Ảnh trước" onClick={()=>step(-1)}><ChevronLeft size={15}/></button>
+       <button type="button" aria-label={playing?"Tạm dừng trình chiếu":"Tiếp tục trình chiếu"} onClick={()=>setPlaying(v=>!v)}>{playing?<Pause size={14}/>:<Play size={14}/>}</button>
+       <button type="button" aria-label="Ảnh tiếp theo" onClick={()=>step(1)}><ChevronRight size={15}/></button>
+      </div>
+      <div className="team-card-counter">{String(active+1).padStart(2,"0")} / 07</div>
+     </div>
+     <div className="team-department-copy">
+      <span>TECHNICAL ROOM</span>
+      <h3>Technical Room</h3>
+      <p>Phụ trách kỹ thuật, giác sơ đồ và hỗ trợ quy trình sản xuất may mặc.</p>
+      <div className="team-card-dots">{slides.map((s,i)=><button key={s} type="button" aria-label={"Chọn ảnh "+(i+1)} aria-current={i===active} onClick={()=>setActive(i)}/>)}</div>
+     </div>
+    </article>
+   </div>
   </PageSection>
  </main>;
 }
