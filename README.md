@@ -1,6 +1,6 @@
-# MAY THANH LƯƠNG — Corporate Website
+# THANH LUONG., JSC — Corporate Website
 
-Website giới thiệu doanh nghiệp **THANH LUONG GARMENT JSC.**, nhà máy sản xuất hàng may mặc tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ.
+Website giới thiệu doanh nghiệp **THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY** (viết tắt: **THANH LUONG., JSC**), nhà máy sản xuất hàng may mặc tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ.
 
 - Website: https://sctnt.lovable.app/
 - Source code: https://github.com/tnt20689tnt-boop/sctnt
