@@ -84,16 +84,12 @@ export function ProductsPage() {
 
 export function TeamPage() {
  const departments = [
-  { name: "Sourcing Materials", vi: "Thu mua & cung ứng nguyên phụ liệu", image: "page-53.jpg", detail: "Kết nối nhà cung cấp, tìm kiếm và phát triển nguồn nguyên phụ liệu." },
-  { name: "Costing", vi: "Phòng tính giá", image: "page-38.jpg", detail: "Phân tích định mức và xây dựng báo giá cho từng đơn hàng." },
-  { name: "Merchandising", vi: "Phòng quản lý đơn hàng", image: "page-52.jpg", detail: "Theo dõi tiến độ đơn hàng và phối hợp giữa khách hàng với nhà máy." },
-  { name: "Import – Export", vi: "Xuất nhập khẩu", image: "page-19.jpg", detail: "Phối hợp chứng từ, kho vận và luồng hàng xuất nhập khẩu." },
-  { name: "Technical", vi: "Phòng kỹ thuật", image: "page-32.jpg", detail: "Theo dõi tài liệu kỹ thuật, mẫu và hướng dẫn sản xuất." },
-  { name: "Production Supervisor", vi: "Quản lý sản xuất", image: "page-24.jpg", detail: "Điều phối chuyền may, nhân lực và tiến độ sản xuất." },
-  { name: "QA / QC", vi: "Đảm bảo & kiểm soát chất lượng", image: "page-29.jpg", detail: "Kiểm tra chất lượng xuyên suốt các công đoạn sản xuất." },
-  { name: "Compliance & Admin", vi: "Tuân thủ & hành chính", image: "page-40.jpg", detail: "Hỗ trợ vận hành, hồ sơ và các hoạt động tuân thủ." },
-  { name: "Accounting", vi: "Kế toán", image: "page-16.jpg", detail: "Theo dõi nghiệp vụ kế toán và phối hợp quản lý tài chính." },
-  { name: "Canteen, Doctor & Security", vi: "Nhà ăn, y tế & bảo vệ", image: "page-25.jpg", detail: "Chăm lo bữa ăn, hỗ trợ y tế và an ninh trong nhà máy." },
+  { name: "3D DESIGN", vi: "3D Design & Digital Pattern", image: "page-38.jpg", detail: "Using CLO, V-Stitcher, Optitex and Lectra 2D pattern-making software." },
+  { name: "SAMPLE MAKING", vi: "Sample Development", image: "page-40.jpg", detail: "Developing garment samples to meet customer requirements and quality standards." },
+  { name: "SAMPLE ROOM", vi: "Sample Room", image: "page-38.jpg", detail: "Sample preparation and presentation for customer review." },
+  { name: "LABORATORY", vi: "Laboratory & Testing", image: "page-32.jpg", detail: "In-house basic material and garment testing." },
+  { name: "SOURCING MATERIALS", vi: "Materials Sourcing", image: "page-40.jpg", detail: "Connecting with suppliers in China, Hong Kong and Viet Nam; developing material options for brands." },
+  { name: "COSTING", vi: "Costing Department", image: "page-38.jpg", detail: "Preparing accurate costing within a short turnaround time." },
  ];
  const qa = ["Fabric & ACC Inspection","Cutting Panel QC","Printing / Embroidery QC","Inline & Endline QC","Packing & Finishing QC","Pre-final, Sample & Lab QA"];
  return <main>
