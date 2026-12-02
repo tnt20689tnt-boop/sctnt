@@ -14,14 +14,21 @@ const navItems = [
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const originalText = useRef(new WeakMap<Text, string>());
-  const [language, setLanguage] = useState<"vi" | "en">(() => {
-    if (typeof window === "undefined") return "vi";
-    return window.localStorage.getItem("tlg-language") === "en" ? "en" : "vi";
-  });
+  const [language, setLanguage] = useState<"vi" | "en">("vi");
+
+  useEffect(() => {
+    if (window.localStorage.getItem("tlg-language") === "en") {
+      setLanguage("en");
+    }
+  }, []);
+
+  const changeLanguage = (next: "vi" | "en") => {
+    window.localStorage.setItem("tlg-language", next);
+    setLanguage(next);
+  };
 
   useEffect(() => {
     document.documentElement.lang = language;
-    window.localStorage.setItem("tlg-language", language);
 
     const dictionary: Record<string, string> = {
       "Một tập thể trẻ. Một chuẩn mực chung.": "A young team. One shared standard.",
@@ -139,16 +146,62 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       "FACTORY MASTER PLAN": "FACTORY MASTER PLAN",
       "PRODUCT PORTFOLIO": "PRODUCT PORTFOLIO",
       "CAREER OPPORTUNITIES": "CAREER OPPORTUNITIES",
+      "THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY được thành lập ngày 02/01/2021. Theo profile doanh nghiệp 2026, nhà máy đặt tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ và tập trung vào các dòng hàng knit, activewear và outdoors.": "THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY was established on 2 January 2021. According to the 2026 company profile, the factory is located in Xuan Duong, Cao Duong, Phu Tho Province and specializes in knitwear, activewear and outdoor apparel.",
+      "21.000 m² tổng diện tích · 13.000 m² sản xuất": "21,000 m² total area · 13,000 m² production",
+      "21.000 m² tổng diện tích": "21,000 m² total area",
+      "13.000 m² khu vực sản xuất": "13,000 m² production area",
+      "PHÚ THỌ": "PHU THO",
+      "01 / GIỚI THIỆU": "01 / ABOUT US",
+      "02 / NĂNG LỰC": "02 / CAPABILITIES",
+      "03 / SẢN PHẨM": "03 / PRODUCTS",
+      "03 / Con người": "03 / Our People",
+      "04 / CON NGƯỜI": "04 / OUR PEOPLE",
+      "05 / HOẠT ĐỘNG": "05 / ACTIVITIES",
+      "05 / Gia nhập đội ngũ": "05 / Join Our Team",
+      "06 / TUYỂN DỤNG": "06 / CAREERS",
+      "06 / Kết nối": "06 / Contact",
+      "07 / KẾT NỐI": "07 / CONTACT",
+      "kênh tuyển dụng Facebook": "Facebook recruitment channel",
+      "Xuân Dương, xã Cao Dương, tỉnh Phú Thọ": "Xuan Duong, Cao Duong, Phu Tho Province",
+      "Xuân Dương, Cao Dương, Phú Thọ": "Xuan Duong, Cao Duong, Phu Tho",
+      "Nhà máy sản xuất hàng may mặc tại Phú Thọ.": "Garment manufacturing factory in Phu Tho, Vietnam.",
+      "Facebook công ty": "Company Facebook",
+      "Facebook tuyển dụng": "Recruitment Facebook",
+      "Thông tin profile được cung cấp bởi doanh nghiệp.": "Profile information provided by the company.",
+      "Sân bay Nội Bài": "Noi Bai Airport",
+      "Cảng Hải Phòng": "Hai Phong Port",
+      "Nhịp sống bên trong nhà máy": "Life inside the factory",
+      "Không gian sản xuất và đội ngũ công nhân tại nhà máy": "Production area and factory workforce",
+      "NĂNG LỰC TỔNG QUAN": "OVERVIEW CAPABILITIES",
+      "KHU VỰC SẢN XUẤT": "PRODUCTION FLOOR",
+      "KHO HÀNG": "WAREHOUSE",
+      "KIỂM SOÁT CHẤT LƯỢNG": "QUALITY CONTROL",
+      "CHỨNG CHỈ & TIÊU CHUẨN · 07 CHỨNG NHẬN": "CERTIFICATES & STANDARDS · 07 CERTIFICATIONS",
+      "Hệ thống chứng chỉ quốc tế & tuân thủ nhà máy.": "International certifications & factory compliance.",
+      "Chứng nhận tuân thủ trách nhiệm xã hội & sản xuất an toàn hạng Vàng (WRAP #129090).": "Gold-level social responsibility and safe manufacturing compliance certification (WRAP #129090).",
+      "Đánh giá tuân thủ tiêu chuẩn nhà cung cấp chính thức của thương hiệu Champion.": "Official vendor compliance audit approved by Champion.",
+      "Chứng nhận nhà cung ứng đạt chuẩn cho hệ thống thương hiệu tập đoàn G-III.": "Approved supplier certification for G-III Apparel Group brands.",
+      "Hoàn thành mô-đun thẩm định phát triển bền vững của Hiệp hội May mặc Bền vững.": "Completion of Verified Module by the Sustainable Apparel Coalition.",
+      "Chứng nhận Thực hành sản xuất tốt (Good Manufacturing Practice) theo tiêu chuẩn quốc tế.": "International Good Manufacturing Practice (GMP) certification.",
+      "Chứng nhận tuân thủ chuỗi cung ứng tập đoàn PVH (Calvin Klein, Tommy Hilfiger).": "Supply chain compliance certification for PVH Corp. (Calvin Klein, Tommy Hilfiger).",
+      "Chứng nhận Tiêu chuẩn dệt may tái chế toàn cầu (GRS) cho chuỗi sản xuất bền vững.": "Global Recycled Standard (GRS) certification for sustainable production.",
+      "Những nhãn hàng đồng hành": "Partner brands",
+      "Các thương hiệu được giới thiệu trong Company Profile 2026.": "Brands featured in Company Profile 2026.",
+      "Theo dõi hoạt động trên Facebook": "Follow activities on Facebook",
     };
 
+    const entries = Object.entries(dictionary).sort((a, b) => b[0].length - a[0].length);
     const originals = originalText.current;
     const translateNode = (node: Text) => {
+      if (node.parentElement?.closest(".language-switch")) return;
       if (!originals.has(node)) originals.set(node, node.data);
       const original = originals.get(node) ?? node.data;
-      let translated = original;
+      let translated = language === "en" ? original.replace(/\s+/g, " ") : original;
       if (language === "en") {
-        for (const [vi, en] of Object.entries(dictionary).sort((a, b) => b[0].length - a[0].length)) {
-          translated = translated.split(vi).join(en);
+        for (const [vi, en] of entries) {
+          if (translated.includes(vi)) {
+            translated = translated.split(vi).join(en);
+          }
         }
       }
       if (node.data !== translated) node.data = translated;
@@ -177,9 +230,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <div className="language-bar" aria-label="Chọn ngôn ngữ">
         <div className="container language-bar-inner">
           <div className="language-switch" role="group" aria-label="Language selection">
-            <button type="button" className={language === "vi" ? "active" : ""} aria-pressed={language === "vi"} onClick={() => setLanguage("vi")}><span aria-hidden="true">🇻🇳</span> Tiếng Việt</button>
+            <button type="button" className={language === "vi" ? "active" : ""} aria-pressed={language === "vi"} onClick={() => changeLanguage("vi")}><span aria-hidden="true">🇻🇳</span> Tiếng Việt</button>
             <span className="language-divider" aria-hidden="true">|</span>
-            <button type="button" className={language === "en" ? "active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}><span aria-hidden="true">🇺🇸</span> English</button>
+            <button type="button" className={language === "en" ? "active" : ""} aria-pressed={language === "en"} onClick={() => changeLanguage("en")}><span aria-hidden="true">🇺🇸</span> English</button>
           </div>
         </div>
       </div>
