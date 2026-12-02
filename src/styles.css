@@ -2616,3 +2616,44 @@ html {
     bottom: -16%;
   }
 }
+
+/* Visible masthead media layer: keeps the supplied factory image obvious on every page */
+.page-heading { background: #06245f !important; }
+.page-heading-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-image:
+    linear-gradient(90deg, rgba(2, 27, 83, 0.96) 0%, rgba(4, 48, 122, 0.72) 42%, rgba(4, 48, 122, 0.2) 100%),
+    url('/images/profile/page-13.jpg');
+  background-position: center, right center;
+  background-size: cover, cover;
+  opacity: 1;
+}
+.page-heading-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0 55%, rgba(0, 158, 255, .28) 55.2%, transparent 55.5%);
+  opacity: .85;
+}
+.page-heading-visual::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 1%;
+  height: 25%;
+  border-top: 3px solid rgba(0, 185, 255, .9);
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  box-shadow: 0 -14px 0 rgba(0, 130, 255, .65), 0 -29px 0 rgba(0, 77, 220, .5);
+}
+.page-heading > .container { z-index: 2; }
+.page-heading::before { opacity: .22; z-index: 1; }
+.page-heading::after { display: none; }
+@media (max-width: 700px) {
+  .page-heading-visual { background-position: center, 65% center; }
+  .page-heading-visual::after { bottom: 2%; height: 20%; }
+}

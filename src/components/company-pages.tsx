@@ -6,6 +6,7 @@ import { CertificatesSection } from "@/components/certificates-section";
 function PageHero({ number, title, lead }: { number: string; title: string; lead: string }) {
   return (
     <section className="page-heading">
+      <div className="page-heading-visual" aria-hidden="true" />
       <div className="container">
         <span className="overline">THANH LUONG., JSC · {number}</span>
         <h1>{title}</h1>
