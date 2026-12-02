@@ -187,6 +187,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       "Chứng nhận Tiêu chuẩn dệt may tái chế toàn cầu (GRS) cho chuỗi sản xuất bền vững.": "Global Recycled Standard (GRS) certification for sustainable production.",
       "Những nhãn hàng đồng hành": "Partner brands",
       "Các thương hiệu được giới thiệu trong Company Profile 2026.": "Brands featured in Company Profile 2026.",
+      "PRODUCT CATALOGUE · 22 TRANG": "PRODUCT CATALOGUE · 22 PAGES",
+      "Bộ sưu tập hình ảnh sản phẩm": "Product image gallery",
+      "Toàn bộ 22 trang hình ảnh sản phẩm từ trang 42 đến 63 trong Company Profile 2026.": "All 22 product showcase pages (pages 42–63) from Company Profile 2026.",
       "Theo dõi hoạt động trên Facebook": "Follow activities on Facebook",
     };
 

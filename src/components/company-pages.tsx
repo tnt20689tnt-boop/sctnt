@@ -98,6 +98,62 @@ export function CapabilityPage() {
   </main>;
 }
 
+const PROFILE_PRODUCT_PAGES = Array.from({ length: 22 }, (_, i) => {
+  const page = 42 + i;
+  return { page, src: `/images/profile/page-${page}.jpg` };
+});
+
+function ProductProfileGallery() {
+  const [active, setActive] = useState<{ page: number; src: string } | null>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActive(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [active]);
+
+  return (
+    <section className="product-profile-gallery" aria-labelledby="profile-gallery-title">
+      <div className="section-heading">
+        <div>
+          <span className="section-number">PRODUCT CATALOGUE · 22 TRANG</span>
+          <h2 id="profile-gallery-title">Bộ sưu tập hình ảnh sản phẩm</h2>
+        </div>
+        <p>Toàn bộ 22 trang hình ảnh sản phẩm từ trang 42 đến 63 trong Company Profile 2026.</p>
+      </div>
+      <div className="profile-product-grid">
+        {PROFILE_PRODUCT_PAGES.map((item) => (
+          <button
+            key={item.page}
+            type="button"
+            className="profile-product-card"
+            onClick={() => setActive(item)}
+            aria-label={`Xem phóng to trang sản phẩm ${item.page}`}
+          >
+            <img src={item.src} alt={`Sản phẩm May Thanh Lương - Trang ${item.page}`} loading="lazy" />
+            <span className="profile-product-badge">{String(item.page)}</span>
+          </button>
+        ))}
+      </div>
+      {active ? (
+        <div className="cert-lightbox" role="dialog" aria-modal="true" aria-label={`Trang ${active.page}`} onClick={() => setActive(null)}>
+          <div className="cert-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="cert-lightbox-close" onClick={() => setActive(null)} aria-label="Đóng ảnh phóng to">
+              ×
+            </button>
+            <div className="cert-lightbox-media">
+              <img src={active.src} alt={`Sản phẩm May Thanh Lương - Trang ${active.page}`} />
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 export function ProductsPage() {
   const products = [["Pullover","page-42.jpg"],["Hoodies & Hoody Jackets","page-43.jpg"],["Polo & T-shirt","page-44.jpg"],["Outdoors","page-45.jpg"],["Jogger & Pant","page-55.jpg"],["Activewear","page-58.jpg"]];
   const brands = [
@@ -115,6 +171,7 @@ export function ProductsPage() {
     <PageSection>
       <div className="section-heading"><div><span className="section-number">PRODUCT PORTFOLIO</span><h2>Những dòng hàng chủ lực</h2></div><p>Hình ảnh tham khảo từ Company Profile 2026.</p></div>
       <div className="product-grid">{products.map(([name,img])=><article className="product-card" key={name}><img src={"/images/profile/"+img} alt={name}/><div><span>PRODUCT CATEGORY</span><h3>{name}</h3></div></article>)}</div>
+      <ProductProfileGallery />
       <section className="brand-showcase" aria-labelledby="brand-showcase-title">
         <div className="brand-showcase-heading"><div><span className="section-number">OUR BRAND PARTNERS</span><h2 id="brand-showcase-title">Những nhãn hàng đồng hành</h2><p>Các thương hiệu được giới thiệu trong Company Profile 2026.</p></div><span className="brand-count">09 <small>BRANDS</small></span></div>
         <div className="brand-showcase-grid">{brands.map((brand) => <article className={"brand-logo-card brand-" + brand.style} key={brand.name}>
