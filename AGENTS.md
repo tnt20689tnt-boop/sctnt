@@ -32,3 +32,4 @@ use the editor.
 - Keep this prototype frontend-only with ephemeral React demo state; it must not collect customer data or call payment, backup-server, or network services.
 - Put reusable public sections and workspace views in components, with distinct TanStack leaf routes and page metadata; this keeps the demo extensible without route duplication.
 - Demo role selection controls only interface visibility, not real authorization; production authentication and backup adapters must be implemented separately in a future stage.
+- Keep the company homepage photo carousel in a reusable component using Embla for horizontal looping; pause automatic movement for interaction and reduced-motion preferences.

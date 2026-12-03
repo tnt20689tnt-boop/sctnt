@@ -1,19 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowDownRight,
   ArrowUpRight,
-  Check,
-  Factory,
   Mail,
   MapPin,
   Phone,
   Ruler,
-  Shirt,
   ShieldCheck,
   Users,
   Waves,
 } from "lucide-react";
 import { pageHead } from "@/lib/metadata";
+import { CompanyHomeHero, factoryPhotos } from "@/components/company-home-hero";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -70,70 +67,7 @@ const brands = [
 function Home() {
   return (
     <main id="top">
-      <section className="hero-section">
-        <div className="hero-photo" aria-hidden="true" />
-        <div className="hero-pattern" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="container hero-layout">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              <span className="eyebrow-dot" /> THANH LUONG., JSC · PHÚ THỌ
-            </p>
-            <h1>
-              May nên những
-              <br />
-              <em>giá trị bền lâu.</em>
-            </h1>
-            <p className="hero-lede">
-              Nhà máy may mặc Việt Nam với quy trình kỷ luật, năng lực sản xuất quy mô và tinh thần
-              hợp tác dài hạn.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-gold" href="/nang-luc">
-                Khám phá năng lực <ArrowDownRight size={18} />
-              </a>
-              <a className="button button-ghost" href="/tuyen-dung">
-                Cơ hội nghề nghiệp <ArrowUpRight size={18} />
-              </a>
-            </div>
-            <div className="hero-facts">
-              <span>
-                <Check size={15} /> Thành lập 02/01/2021
-              </span>
-              <span>
-                <Check size={15} /> 650 nhân sự
-              </span>
-              <span>
-                <Check size={15} /> 15 chuyền may
-              </span>
-            </div>
-          </div>
-          <div className="hero-card-stack" aria-label="Thông tin năng lực nổi bật">
-            <div className="hero-photo-card">
-              <img src="/images/profile/page-14.jpg" alt="Xưởng THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY" />
-            </div>
-            <div className="hero-card-note">
-              <Factory size={20} />
-              <span>
-                <strong>21.000 m² tổng diện tích</strong>
-                <small>13.000 m² khu vực sản xuất</small>
-              </span>
-            </div>
-            <div className="hero-stamp">
-              EST.
-              <br />
-              <b>2021</b>
-            </div>
-          </div>
-        </div>
-        <a className="scroll-cue" href="/gioi-thieu">
-          Cuộn để khám phá <ArrowDownRight size={17} />
-        </a>
-      </section>
+      <CompanyHomeHero />
 
       <section className="intro-strip" id="about">
         <div className="container intro-grid">
@@ -294,19 +228,19 @@ function Home() {
           </div>
           <div className="activity-gallery">
             <figure className="gallery-large">
-              <img src="/images/profile/page-24.jpg" alt="Khu vực chuyền may" />
+              <img src={factoryPhotos[0]?.asset.url} alt="Toàn cảnh chuyền may Thanh Lương" loading="lazy" />
               <figcaption>SEWING DEPARTMENT / PRODUCTION FLOOR</figcaption>
             </figure>
             <figure>
-              <img src="/images/profile/page-29.jpg" alt="Khu vực kiểm soát chất lượng" />
-              <figcaption>QUALITY CONTROL</figcaption>
+              <img src={factoryPhotos[2]?.asset.url} alt="Hoàn thiện sản phẩm" loading="lazy" />
+              <figcaption>FINISHING / PRODUCTION</figcaption>
             </figure>
             <figure>
-              <img src="/images/profile/page-19.jpg" alt="Kho hàng Thanh Lương" />
-              <figcaption>WAREHOUSE</figcaption>
+              <img src={factoryPhotos[5]?.asset.url} alt="Lễ khởi công dự án điện mặt trời" loading="lazy" />
+              <figcaption>SOLAR ENERGY PROJECT</figcaption>
             </figure>
             <figure>
-              <img src="/images/profile/page-40.jpg" alt="Hoạt động đội ngũ" />
+              <img src={factoryPhotos[4]?.asset.url} alt="Hoạt động đội ngũ Thanh Lương" loading="lazy" />
               <figcaption>TEAM / COMMUNITY</figcaption>
             </figure>
           </div>
