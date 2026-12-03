@@ -2753,3 +2753,30 @@ html {
 .page-heading-visual::after {
   z-index: 2;
 }
+
+/* Clean background variant: no dotted overlay, clearer factory and worker imagery */
+.hero-section,
+.page-heading,
+.page-heading-visual {
+  background-image: url("/images/brand/tlg-blue-factory-background-clean.jpg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  opacity: 1 !important;
+}
+.hero-section::before,
+.page-heading::before,
+.page-heading-visual::before {
+  display: none !important;
+  background: none !important;
+  opacity: 0 !important;
+}
+.hero-photo {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .hero-section,
+  .page-heading,
+  .page-heading-visual {
+    background-position: 60% center !important;
+  }
+}
