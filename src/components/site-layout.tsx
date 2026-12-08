@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Menu, X, ArrowUpRight, MapPin, Phone, Mail, Eye } from "lucide-react";
+import { Menu, X, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 
-const WEBSITE_VISITOR_COUNTER_URL =
-  "https://counterapi.com/api/thanhluong-garment/view/website-total";
+import { VisitorCounter } from "@/components/visitor-counter";
 
 const navItems = [
   ["Giới thiệu", "About", "/gioi-thieu"],
@@ -18,32 +17,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const originalText = useRef(new WeakMap<Text, string>());
   const [language, setLanguage] = useState<"vi" | "en">("vi");
-  const [visitorCount, setVisitorCount] = useState<number | null>(null);
 
   useEffect(() => {
     if (window.localStorage.getItem("tlg-language") === "en") {
       setLanguage("en");
     }
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    fetch(WEBSITE_VISITOR_COUNTER_URL, { cache: "no-store" })
-      .then((response) => {
-        if (!response.ok) throw new Error(`Visitor counter returned ${response.status}`);
-        return response.json() as Promise<{ value?: number }>;
-      })
-      .then((data) => {
-        if (!cancelled && typeof data.value === "number") setVisitorCount(data.value);
-      })
-      .catch((error) => {
-        console.warn("Unable to load the global visitor counter.", error);
-      });
-
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
   const changeLanguage = (next: "vi" | "en") => {
@@ -239,7 +217,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     const entries = Object.entries(dictionary).sort((a, b) => b[0].length - a[0].length);
     const originals = originalText.current;
     const translateNode = (node: Text) => {
-      if (node.parentElement?.closest(".language-switch")) return;
+      if (node.parentElement?.closest(".language-switch, .visitor-counter")) return;
       if (!originals.has(node)) originals.set(node, node.data);
       const original = originals.get(node) ?? node.data;
       let translated = language === "en" ? original.replace(/\s+/g, " ") : original;
@@ -374,13 +352,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <span>© 2026 THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY</span>
           <span>Thông tin profile được cung cấp bởi doanh nghiệp.</span>
         </div>
-        <div className="container visitor-counter" aria-live="polite">
-          <Eye size={15} aria-hidden="true" />
-          <span>
-            <strong>{visitorCount ?? "—"}</strong>
-            <small>{language === "en" ? "TOTAL WEBSITE VISITS" : "LƯỢT TRUY CẬP TOÀN WEBSITE"}</small>
-          </span>
-        </div>
+        <VisitorCounter language={language} />
       </footer>
     </>
   );
