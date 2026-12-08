@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, MapPin, Phone, Mail, Eye } from "lucide-react";
 
+const WEBSITE_VISITOR_COUNTER_URL =
+  "https://counterapi.com/api/thanhluong-garment/view/website-total";
+
 const navItems = [
   ["Giới thiệu", "About", "/gioi-thieu"],
   ["Năng lực", "Capabilities", "/nang-luc"],
@@ -24,10 +27,23 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const key = "tlg-visit-count";
-    const nextCount = Number(window.localStorage.getItem(key) ?? "0") + 1;
-    window.localStorage.setItem(key, String(nextCount));
-    setVisitorCount(nextCount);
+    let cancelled = false;
+
+    fetch(WEBSITE_VISITOR_COUNTER_URL, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Visitor counter returned ${response.status}`);
+        return response.json() as Promise<{ value?: number }>;
+      })
+      .then((data) => {
+        if (!cancelled && typeof data.value === "number") setVisitorCount(data.value);
+      })
+      .catch((error) => {
+        console.warn("Unable to load the global visitor counter.", error);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const changeLanguage = (next: "vi" | "en") => {
@@ -362,7 +378,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <Eye size={15} aria-hidden="true" />
           <span>
             <strong>{visitorCount ?? "—"}</strong>
-            <small>{language === "en" ? "VISITS ON THIS DEVICE" : "LƯỢT TRUY CẬP TRÊN THIẾT BỊ NÀY"}</small>
+            <small>{language === "en" ? "TOTAL WEBSITE VISITS" : "LƯỢT TRUY CẬP TOÀN WEBSITE"}</small>
           </span>
         </div>
       </footer>
