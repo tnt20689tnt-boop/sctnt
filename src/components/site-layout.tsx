@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Menu, X, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
+import { Menu, X, ArrowUpRight, MapPin, Phone, Mail, Eye } from "lucide-react";
 
 const navItems = [
   ["Giới thiệu", "About", "/gioi-thieu"],
@@ -15,11 +15,19 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const originalText = useRef(new WeakMap<Text, string>());
   const [language, setLanguage] = useState<"vi" | "en">("vi");
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
 
   useEffect(() => {
     if (window.localStorage.getItem("tlg-language") === "en") {
       setLanguage("en");
     }
+  }, []);
+
+  useEffect(() => {
+    const key = "tlg-visit-count";
+    const nextCount = Number(window.localStorage.getItem(key) ?? "0") + 1;
+    window.localStorage.setItem(key, String(nextCount));
+    setVisitorCount(nextCount);
   }, []);
 
   const changeLanguage = (next: "vi" | "en") => {
@@ -349,6 +357,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="container footer-bottom">
           <span>© 2026 THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY</span>
           <span>Thông tin profile được cung cấp bởi doanh nghiệp.</span>
+        </div>
+        <div className="container visitor-counter" aria-live="polite">
+          <Eye size={15} aria-hidden="true" />
+          <span>
+            <strong>{visitorCount ?? "—"}</strong>
+            <small>{language === "en" ? "VISITS ON THIS DEVICE" : "LƯỢT TRUY CẬP TRÊN THIẾT BỊ NÀY"}</small>
+          </span>
         </div>
       </footer>
     </>
