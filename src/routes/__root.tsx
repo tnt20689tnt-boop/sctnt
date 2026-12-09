@@ -84,14 +84,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "THANH LUONG., JSC | Garment Solution" },
+      { title: "THANH LUONG., JSC | Garment Solutions" },
       {
         name: "description",
         content:
           "THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY — Nhà máy sản xuất hàng may mặc tại Xuân Dương, Cao Dương, Phú Thọ.",
       },
       { name: "author", content: "THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY" },
-      { property: "og:title", content: "THANH LUONG., JSC | Garment Solution" },
+      { property: "og:title", content: "THANH LUONG., JSC | Garment Solutions" },
       {
         property: "og:description",
         content:

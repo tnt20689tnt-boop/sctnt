@@ -270,7 +270,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             />
             <span>
               <strong>THANH LUONG., JSC</strong>
-              <small>GARMENT SOLUTION</small>
+              <small>GARMENT SOLUTIONS</small>
             </span>
           </a>
           <button
@@ -310,7 +310,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               />
               <span>
                 <strong>THANH LUONG., JSC</strong>
-                <small>GARMENT SOLUTION</small>
+                <small>GARMENT SOLUTIONS</small>
               </span>
             </a>
             <p className="footer-copy">
