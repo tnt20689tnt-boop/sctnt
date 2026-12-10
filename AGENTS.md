@@ -34,3 +34,4 @@ use the editor.
 - Demo role selection controls only interface visibility, not real authorization; production authentication and backup adapters must be implemented separately in a future stage.
 - Keep the company homepage photo carousel in a reusable component using Embla for horizontal looping; pause automatic movement for interaction and reduced-motion preferences.
 - Site images live as real files under public/images and are referenced by absolute /images/... paths, never Lovable CDN pointers, because the site is also self-hosted on Ubuntu where /__l5e/ asset URLs do not exist.
+- Self-hosted Ubuntu builds use `BUILD_TARGET=node` (vite.config.ts sets nitro preset node-server); the default build targets Cloudflare and does not run under plain Node.

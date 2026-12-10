@@ -9,7 +9,12 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Self-hosting on Ubuntu: run `BUILD_TARGET=node npm run build` to get a Node server
+// (.output/server/index.mjs) that also serves the images in public/.
+const selfHostNode = process.env["BUILD_TARGET"] === "node";
+
 export default defineConfig({
+  ...(selfHostNode ? { nitro: { preset: "node-server" } } : {}),
   vite: {
     server: { allowedHosts: true },
   },
