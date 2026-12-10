@@ -3,12 +3,14 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import overview from "@/assets/production-overview.jpg.asset.json";
-import space from "@/assets/factory-space.jpg.asset.json";
-import sewing from "@/assets/sewing-lines.jpg.asset.json";
-import finishing from "@/assets/finishing.jpg.asset.json";
-import team from "@/assets/factory-team.jpg.asset.json";
-import solar from "@/assets/solar-project.jpg.asset.json";
+
+// Ảnh gốc nằm trong public/images/home để chạy được cả khi tự triển khai (Ubuntu/Nitro).
+const overview = { url: "/images/home/production-overview.jpg" };
+const space = { url: "/images/home/factory-space.jpg" };
+const sewing = { url: "/images/home/sewing-lines.jpg" };
+const finishing = { url: "/images/home/finishing.jpg" };
+const team = { url: "/images/home/factory-team.jpg" };
+const solar = { url: "/images/home/solar-project.jpg" };
 
 export const factoryPhotos = [
   { asset: overview, title: "Toàn cảnh nhà máy", detail: "Không gian sản xuất Thanh Lương" },

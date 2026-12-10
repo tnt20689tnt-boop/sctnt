@@ -33,3 +33,4 @@ use the editor.
 - Put reusable public sections and workspace views in components, with distinct TanStack leaf routes and page metadata; this keeps the demo extensible without route duplication.
 - Demo role selection controls only interface visibility, not real authorization; production authentication and backup adapters must be implemented separately in a future stage.
 - Keep the company homepage photo carousel in a reusable component using Embla for horizontal looping; pause automatic movement for interaction and reduced-motion preferences.
+- Site images live as real files under public/images and are referenced by absolute /images/... paths, never Lovable CDN pointers, because the site is also self-hosted on Ubuntu where /__l5e/ asset URLs do not exist.
