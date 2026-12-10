@@ -75,7 +75,7 @@ export function CompanyHomeHero() {
           <div className="factory-carousel-viewport" ref={viewportRef}>
             <div className="factory-carousel-track">
               {factoryPhotos.map((photo, index) => (
-                <figure className="factory-carousel-slide" key={photo.asset.asset_id} aria-hidden={index !== selected}>
+                <figure className="factory-carousel-slide" key={photo.asset.url} aria-hidden={index !== selected}>
                   <img src={photo.asset.url} alt={photo.title} loading={index === 0 ? "eager" : "lazy"} />
                   <figcaption><strong>{photo.title}</strong><span>{photo.detail}</span></figcaption>
                 </figure>
@@ -84,7 +84,7 @@ export function CompanyHomeHero() {
           </div>
           <div className="factory-carousel-footer">
             <div className="factory-carousel-dots">
-              {factoryPhotos.map((photo, index) => <Button key={photo.asset.asset_id} variant="ghost" size="icon" className={`factory-dot ${selected === index ? "is-selected" : ""}`} title={photo.title} aria-label={`Ảnh ${index + 1}: ${photo.title}`} aria-pressed={selected === index} onClick={() => carousel?.scrollTo(index)}><span /></Button>)}
+              {factoryPhotos.map((photo, index) => <Button key={photo.asset.url} variant="ghost" size="icon" className={`factory-dot ${selected === index ? "is-selected" : ""}`} title={photo.title} aria-label={`Ảnh ${index + 1}: ${photo.title}`} aria-pressed={selected === index} onClick={() => carousel?.scrollTo(index)}><span /></Button>)}
             </div>
             <div className="factory-carousel-controls">
               <Button variant="ghost" size="icon" title="Ảnh trước" aria-label="Ảnh trước" onClick={() => carousel?.scrollPrev()}><ArrowLeft /></Button>
