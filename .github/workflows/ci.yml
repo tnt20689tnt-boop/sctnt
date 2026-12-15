@@ -1,4 +1,4 @@
-name: SafeCloudTNT CI
+name: Thanh Luong CI and Deploy
 
 on:
   push:
@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: safecloudtnt-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: thanhluong-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -37,3 +37,63 @@ jobs:
 
       - name: Build production bundle
         run: bun run build
+
+  deploy:
+    name: Deploy to Thanh Luong server
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - name: Deploy website
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          cd /home/adminit/sctnt
+
+          echo "Fetching latest source..."
+          git fetch origin main
+          git pull --ff-only origin main
+
+          echo "Installing dependencies..."
+          /home/adminit/.bun/bin/bun install --frozen-lockfile
+
+          echo "Saving current production build..."
+          BACKUP_ROOT="/home/adminit/deploy-backups"
+          mkdir -p "$BACKUP_ROOT"
+          BACKUP="$BACKUP_ROOT/output-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test -s .output/server/index.mjs
+          cp -a .output "$BACKUP"
+
+          rollback() {
+            status=$?
+            if [ "$status" -ne 0 ]; then
+              echo "Deployment failed. Restoring previous build..."
+              rm -rf .output
+              cp -a "$BACKUP" .output
+              sudo -n /usr/bin/systemctl restart thanhluong-web || true
+            fi
+            exit "$status"
+          }
+          trap rollback ERR
+
+          echo "Building Node production server..."
+          BUILD_TARGET=node /home/adminit/.bun/bin/bun run build
+
+          test -s .output/server/index.mjs
+
+          echo "Restarting website..."
+          sudo -n /usr/bin/systemctl restart thanhluong-web
+
+          echo "Checking website..."
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8000/ >/dev/null; then
+              echo "Deployment successful!"
+              trap - ERR
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Website health check failed."
+          false
