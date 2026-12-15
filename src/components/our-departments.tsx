@@ -209,8 +209,7 @@ export function OurDepartmentsSection() {
           <h2>OUR DEPARTMENTS</h2>
         </div>
         <p>
-          Toàn bộ 17 phòng ban và khu vực chuyên môn được trình bày theo đúng Company Profile 2026
-          của Thanh Luong Garment.
+          Toàn bộ 17 phòng ban và khu vực chuyên môn của Thanh Luong Garment.
         </p>
       </div>
       <div className="team-department-grid">

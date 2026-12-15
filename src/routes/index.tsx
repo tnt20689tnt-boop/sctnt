@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "THANH LUONG., JSC | Garment Manufacturing in Vietnam",
-      "Hồ sơ năng lực nhà máy may mặc Thanh Lương: 15 chuyền, 650 nhân sự và năng lực 10–12 triệu sản phẩm mỗi năm theo profile 2026.",
+      "Nhà máy may mặc Thanh Lương: 15 chuyền, 650 nhân sự và năng lực 10–12 triệu sản phẩm mỗi năm.",
     ),
   component: Home,
 });
@@ -82,9 +82,8 @@ function Home() {
               <span>Một chuẩn mực chung.</span>
             </h2>
             <p className="large-copy">
-              THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY được thành lập ngày 02/01/2021. Theo profile doanh nghiệp
-              2026, nhà máy đặt tại Xuân Dương, xã Cao Dương, tỉnh Phú Thọ và tập trung vào các dòng
-              hàng knit, activewear và outdoors.
+              THANH LUONG GARMENT IMPORT EXPORT JOINT STOCK COMPANY được thành lập ngày 02/01/2021. Nhà máy đặt tại Xuân
+              Dương, xã Cao Dương, tỉnh Phú Thọ và tập trung vào các dòng hàng knit, activewear và outdoors.
             </p>
             <div className="inline-link-row">
               <a href="https://www.facebook.com/MAYTHANHLUONG/" target="_blank" rel="noreferrer">
@@ -109,7 +108,7 @@ function Home() {
               <span className="section-number">02 / Năng lực</span>
               <h2>Sản phẩm &amp; năng lực</h2>
             </div>
-            <p>Thông tin được trích từ Company Profile 2026 do doanh nghiệp cung cấp.</p>
+            <p>Thông tin do doanh nghiệp cung cấp.</p>
           </div>
           <div className="metric-grid">
             <div>
@@ -172,7 +171,7 @@ function Home() {
               <span className="section-number">03 / Con người</span>
               <h2>Đội ngũ vận hành</h2>
             </div>
-            <p>Sơ đồ tổ chức và QA/QC được thể hiện trong profile doanh nghiệp.</p>
+            <p>Sơ đồ tổ chức và QA/QC được thể hiện trong quy trình vận hành.</p>
           </div>
           <div className="departments-layout">
             <div className="department-intro">
@@ -295,7 +294,7 @@ function Home() {
               <span>điều bạn cần.</span>
             </h2>
             <p className="contact-source">
-              Địa chỉ theo Company Profile 2026; điện thoại và email theo Facebook công ty.
+              Địa chỉ và thông tin liên hệ do doanh nghiệp cung cấp.
             </p>
           </div>
           <div className="contact-cards">
@@ -340,7 +339,7 @@ function Home() {
       <div className="site-credit">
         <div className="container">
           <span>THANH LUONG., JSC</span>
-          <span>Website giới thiệu doanh nghiệp · Profile 2026</span>
+          <span>Website giới thiệu doanh nghiệp</span>
         </div>
       </div>
     </main>
